@@ -12,14 +12,17 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     </a>
     <h1>ABOUT.</h1>
     <p class="lead">HARU. / Developer</p>
-    <img
-      class="portrait"
-      src="/images/haru.webp"
-      alt="広い空の下、岩場で両腕を広げるハル"
-      width="1080"
-      height="1440"
-      decoding="async"
-    />
+    <figure class="about-figure" data-photo-mask>
+      <img
+        class="portrait"
+        src="/images/haru.webp"
+        alt="広い空の下、岩場で両腕を広げるハル"
+        width="1080"
+        height="1440"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </figure>
     <section class="profile">
       <div class="meta">PROFILE / 001</div>
       <h2 class="profile-name">大庭 羽流</h2>

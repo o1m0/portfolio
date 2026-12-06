@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import featureFont from "../assets/fonts/barlow-condensed-600.woff2?url";
 
 interface Props {
   title: string;
@@ -8,6 +9,26 @@ interface Props {
 
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const sections = [
+  "Works",
+  "Lab",
+  "About",
+  "Notes",
+  "Words",
+  "Archive",
+  "Now",
+  "Changelog",
+];
+const terminalCommands = [
+  "help",
+  "home",
+  ...sections.map((name) => name.toLowerCase()),
+  "whoami",
+  "clear",
+];
+const sectionHref = (name: string) => `/${name.toLowerCase()}/`;
+const sectionLabel = (name: string) => `${name.toUpperCase()}.`;
+const current = Astro.url.pathname;
 const image = new URL("/images/ogp.jpg", Astro.site);
 ---
 
@@ -19,6 +40,17 @@ const image = new URL("/images/ogp.jpg", Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#000000" />
+    {(current === "/" || current === "/works/") && (
+      <>
+        <link
+          rel="preload"
+          href={featureFont}
+          as="font"
+          type="font/woff2"
+          crossorigin="anonymous"
+        />
+      </>
+    )}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.ico" />
@@ -37,63 +69,63 @@ const image = new URL("/images/ogp.jpg", Astro.site);
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
+    <script is:inline>
+      try {
+        const stored = JSON.parse(
+          sessionStorage.getItem("haru-transition") || "null",
+        );
+        if (
+          stored?.path === location.pathname &&
+          Date.now() - stored.time < 5000 &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          document.documentElement.dataset.arriving = "";
+        }
+      } catch {}
+    </script>
   </head>
-  <body>
+  <body data-section={current.split("/").filter(Boolean)[0] ?? "home"}>
     <a class="skip" href="#main">
       本文へ移動
     </a>
     <div class="shell">
-      <header class="header">
-        <a class="brand" href="/">
-          HARU.
-        </a>
-        <div class="header-actions">
-          <button
-            type="button"
-            class="terminal-toggle"
-            hidden
-            aria-label="TERMINALを開く"
-            aria-haspopup="dialog"
-          >
-            &gt;_
-          </button>
-          <button
-            type="button"
-            class="menu-toggle"
-            hidden
-            aria-expanded="false"
-            aria-controls="site-nav"
-          >
-            MENU <span>＋</span>
-          </button>
-        </div>
-      </header>
-      <nav id="site-nav" aria-label="メインメニュー">
-        <a href="/works/">
-          WORKS. <span>↗</span>
-        </a>
-        <a href="/lab/">
-          LAB. <span>↗</span>
-        </a>
-        <a href="/about/">
-          ABOUT. <span>↗</span>
-        </a>
-        <a href="/notes/">
-          NOTES. <span>↗</span>
-        </a>
-        <a href="/words/">
-          WORDS. <span>↗</span>
-        </a>
-        <a href="/archive/">
-          ARCHIVE. <span>↗</span>
-        </a>
-        <a href="/now/">
-          NOW. <span>↗</span>
-        </a>
-        <a href="/changelog/">
-          CHANGELOG. <span>↗</span>
-        </a>
-      </nav>
+      <div class="masthead">
+        <header class="header">
+          <a class="brand" href="/" data-destination="HARU.">
+            HARU.
+          </a>
+          <div class="header-actions">
+            <button
+              type="button"
+              class="terminal-toggle"
+              hidden
+              aria-label="TERMINALを開く"
+              aria-haspopup="dialog"
+            >
+              <span aria-hidden="true">&gt;_</span>
+            </button>
+          </div>
+        </header>
+        <details class="menu-panel">
+          <summary class="menu-toggle" aria-controls="site-nav">
+            MENU <span aria-hidden="true"></span>
+          </summary>
+          <nav id="site-nav" aria-label="メインメニュー">
+            {sections.map((name) => (
+              <a
+                href={sectionHref(name)}
+                data-destination={sectionLabel(name)}
+                aria-current={
+                  current === sectionHref(name) ? "page" : undefined
+                }
+              >
+                {sectionLabel(name)}
+              </a>
+            ))}
+          </nav>
+        </details>
+        <span class="scroll-progress" aria-hidden="true"></span>
+      </div>
       <dialog id="terminal" aria-labelledby="terminal-title">
         <div class="terminal-head">
           <h2 id="terminal-title">TERMINAL.</h2>
@@ -104,42 +136,11 @@ const image = new URL("/images/ogp.jpg", Astro.site);
         <p class="terminal-hint">コマンドを入力するか、下の候補をタップ。</p>
         <div class="terminal-output" role="log" aria-live="polite"></div>
         <div class="terminal-quick">
-          <button type="button" data-command="help">
-            help
-          </button>
-          <button type="button" data-command="home">
-            home
-          </button>
-          <button type="button" data-command="works">
-            works
-          </button>
-          <button type="button" data-command="lab">
-            lab
-          </button>
-          <button type="button" data-command="about">
-            about
-          </button>
-          <button type="button" data-command="notes">
-            notes
-          </button>
-          <button type="button" data-command="words">
-            words
-          </button>
-          <button type="button" data-command="archive">
-            archive
-          </button>
-          <button type="button" data-command="now">
-            now
-          </button>
-          <button type="button" data-command="changelog">
-            changelog
-          </button>
-          <button type="button" data-command="whoami">
-            whoami
-          </button>
-          <button type="button" data-command="clear">
-            clear
-          </button>
+          {terminalCommands.map((command) => (
+            <button type="button" data-command={command}>
+              {command}
+            </button>
+          ))}
         </div>
         <form class="terminal-form">
           <label for="terminal-input" class="terminal-prompt">
@@ -157,15 +158,14 @@ const image = new URL("/images/ogp.jpg", Astro.site);
           <button type="submit">RUN ↵</button>
         </form>
         <div hidden class="terminal-routes">
-          <a data-route="home" href="/"></a>
-          <a data-route="works" href="/works/"></a>
-          <a data-route="lab" href="/lab/"></a>
-          <a data-route="about" href="/about/"></a>
-          <a data-route="notes" href="/notes/"></a>
-          <a data-route="words" href="/words/"></a>
-          <a data-route="archive" href="/archive/"></a>
-          <a data-route="now" href="/now/"></a>
-          <a data-route="changelog" href="/changelog/"></a>
+          <a data-route="home" data-destination="HARU." href="/"></a>
+          {sections.map((name) => (
+            <a
+              data-route={name.toLowerCase()}
+              data-destination={sectionLabel(name)}
+              href={sectionHref(name)}
+            ></a>
+          ))}
         </div>
       </dialog>
       <main id="main" tabindex="-1">
@@ -176,10 +176,17 @@ const image = new URL("/images/ogp.jpg", Astro.site);
         <p class="footer-copy">0ba.dev</p>
         <div class="meta">
           <span>© HARU. 2026</span>
-          <span>V.0.5</span>
+          <span>V.0.7</span>
         </div>
       </footer>
     </div>
+    <div class="page-transition" aria-hidden="true">
+      <div class="transition-inner">
+        <span class="mono">HARU.</span>
+        <span class="transition-title"></span>
+      </div>
+    </div>
+    <div class="pointer-ring" aria-hidden="true"></div>
     <script src="../scripts/site.js"></script>
   </body>
 </html>

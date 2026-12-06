@@ -6,160 +6,149 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   title="HARU. — Life is an experiment."
   description="大庭羽流（HARU.）の個人ポートフォリオ。制作物、技術実験、日々の記録、好きな音楽とデザイン。Life is an experiment."
 >
-  <section class="hero">
-    <div class="meta">
-      <span>001 / PERSONAL PHILOSOPHY</span>
-      <span>V.0.5</span>
-    </div>
-    <div class="hero-frame">
-      <img
-        class="portrait"
-        src="/images/haru.webp"
-        alt="広い空の下、岩場で両腕を広げるハル"
-        width="1080"
-        height="1440"
-        decoding="async"
-      />
-      <div class="hero-copy">
-        <h1>
-          <span>
-            <b>LIFE IS AN</b>
-          </span>
-          <span>
-            <b>
-              EXPERIMENT<i>.</i>
-            </b>
-          </span>
-        </h1>
-        <div class="hero-sub">
-          <p>人生は実験だ。</p>
-          <span class="mono">01 — ∞</span>
-        </div>
+  <section class="hero" aria-labelledby="home-title">
+    <figure class="hero-figure">
+      <div class="hero-frame" data-photo-mask>
+        <img
+          class="portrait"
+          src="/images/haru.webp"
+          alt="広い空の下、岩場で両腕を広げるハル"
+          width="1080"
+          height="1440"
+          decoding="async"
+          fetchpriority="high"
+        />
       </div>
+    </figure>
+    <div class="hero-copy">
+      <h1 id="home-title" aria-label="LIFE IS AN EXPERIMENT.">
+        <span class="text-mask">
+          <span>LIFE IS AN</span>
+        </span>
+        <span class="text-mask">
+          <span>EXPERIMENT.</span>
+        </span>
+      </h1>
+      <p class="hero-sub">人生は実験だ。</p>
     </div>
-    <div class="meta photo-caption">
-      <span>FIG.01 / DAILY LIFE</span>
-      <span>MONOCHROME</span>
+    <div class="hero-rail">
+      <a class="hero-index" href="#directory">
+        目次 <span aria-hidden="true">↓</span>
+      </a>
     </div>
   </section>
-  <section class="intro">
-    <div class="identity">
-      <div>
-        <strong>HARU.</strong>
-        <span class="mono">DEVELOPER / STUDENT</span>
-      </div>
-      <p>
-        好奇心の赴くままに。
-        <br />
-        考え、つくり、遊ぶ。
-      </p>
-    </div>
-  </section>
-  <section class="directory">
-    <div class="meta directory-head">
-      <span>INDEX / 007</span>
-      <span>↘</span>
-    </div>
-    <div class="tiles">
-      <a class="tile works inverse" href="/works/">
-        <div class="tile-meta">
-          <span>01 / CREATIONS</span>
-          <span>↗</span>
-        </div>
-        <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 160 80">
-            <rect x="14" y="8" width="132" height="64" />
-            <path d="M14 20H146M80 20V72M22 29H65M22 39H58M31 49H69M31 59H51" />
-            <rect x="91" y="30" width="44" height="31" />
-            <path d="M109 43l6 5-6 5" />
-          </svg>
-        </div>
-        <strong>WORKS.</strong>
-        <small>制作物・活動</small>
-      </a>
-      <a class="tile lab" href="/lab/">
-        <div class="tile-meta">
-          <span>02 / EXPERIMENTS</span>
-          <span>↗</span>
-        </div>
-        <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 110 62">
-            <path d="M3 9h39m7 0h24m5 0h26M3 19h14m8 0h47M3 29h28m8 0h57M14 39h63M3 49h33m10 0h58" />
-            <path d="M3 58h104" stroke-dasharray="2 4" />
-          </svg>
-        </div>
-        <strong>LAB.</strong>
-        <small>実験と遊び</small>
-      </a>
-      <a class="tile about" href="/about/">
-        <div class="tile-meta">
-          <span>03 / HUMAN</span>
-          <span>↗</span>
-        </div>
-        <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 80 80">
-            <circle cx="40" cy="27" r="17" />
-            <path
-              d="M12 72Q12 46 40 46T68 72ZM0 27H80M40 0V80"
-              stroke-dasharray="3 3"
-            />
-          </svg>
-        </div>
-        <strong>ABOUT.</strong>
-        <small>自分について</small>
-      </a>
-      <a class="tile notes" href="/notes/">
-        <div class="tile-meta">
-          <span>04 / NOTES</span>
-          <span>↗</span>
-        </div>
-        <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 100 60">
-            <path d="M0 30H23L35 10 54 49 68 30H100" />
-            <circle cx="35" cy="10" r="3" />
-            <circle cx="54" cy="49" r="3" />
-          </svg>
-        </div>
-        <strong>NOTES.</strong>
-        <small>日々の記録</small>
-      </a>
-      <a class="tile words inverse" href="/words/">
-        <div class="tile-meta">
-          <span>05 / COLLECTION</span>
-          <span>↗</span>
-        </div>
-        <div class="art" aria-hidden="true">
-          <span class="quote" aria-hidden="true">
-            “
+  <div class="home-content">
+    <section class="intro">
+      <div class="identity">
+        <span class="mono intro-label">DEVELOPER / STUDENT</span>
+        <p>
+          <span class="intro-line">
+            <span>好奇心の赴くままに。</span>
           </span>
-        </div>
-        <strong>WORDS.</strong>
-        <small>好きな言葉</small>
-      </a>
-      <a class="tile archive" href="/archive/">
-        <div class="tile-meta">
-          <span>06 / RECORDS</span>
-          <span>↗</span>
-        </div>
-        <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 100 65">
-            <path d="M10 5H67V42H10ZM21 15H78V52H21ZM32 25H89V62H32Z" />
-          </svg>
-        </div>
-        <strong>ARCHIVE.</strong>
-        <small>興味・感性の記録</small>
-      </a>
-      <a class="tile now" href="/now/">
-        <div class="tile-meta">
-          <span>07 / CURRENT STATUS</span>
-          <span>↗</span>
-        </div>
-        <div class="art" aria-hidden="true">
-          <span class="status-dot" aria-hidden="true"></span>
-        </div>
-        <strong>NOW.</strong>
-        <small>今、取り組んでいること</small>
-      </a>
-    </div>
-  </section>
+          <span class="intro-line">
+            <span>考え、つくり、遊ぶ。</span>
+          </span>
+        </p>
+      </div>
+    </section>
+    <section id="directory" class="directory" aria-labelledby="directory-title">
+      <h2 id="directory-title" class="meta directory-head">
+        INDEX
+      </h2>
+      <div class="index-map">
+        <a
+          class="tile works"
+          href="/works/"
+          data-reveal
+          data-destination="WORKS."
+        >
+          <span class="tile-arrow" aria-hidden="true">
+            ↗
+          </span>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 160 80">
+              <rect x="14" y="8" width="132" height="64" />
+              <path d="M14 20H146M80 20V72M22 29H65M22 39H58M31 49H69M31 59H51" />
+              <rect x="91" y="30" width="44" height="31" />
+              <path d="M109 43l6 5-6 5" />
+            </svg>
+          </div>
+          <strong>WORKS.</strong>
+          <small>制作物・活動</small>
+        </a>
+        <a class="tile lab" href="/lab/" data-reveal data-destination="LAB.">
+          <span class="tile-arrow" aria-hidden="true">
+            ↗
+          </span>
+          <strong>LAB.</strong>
+          <small>実験と遊び</small>
+        </a>
+
+        <a
+          class="tile about"
+          href="/about/"
+          data-reveal
+          data-destination="ABOUT."
+        >
+          <img
+            class="tile-photo"
+            src="/images/haru.webp"
+            alt=""
+            width="1080"
+            height="1440"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="tile-arrow" aria-hidden="true">
+            ↗
+          </span>
+          <strong>ABOUT.</strong>
+          <small>自分について</small>
+        </a>
+        <a
+          class="tile notes"
+          href="/notes/"
+          data-reveal
+          data-destination="NOTES."
+        >
+          <span class="tile-arrow" aria-hidden="true">
+            ↗
+          </span>
+          <strong>NOTES.</strong>
+          <small>日々の記録</small>
+        </a>
+        <a
+          class="tile words"
+          href="/words/"
+          data-reveal
+          data-destination="WORDS."
+        >
+          <span class="tile-arrow" aria-hidden="true">
+            ↗
+          </span>
+          <strong>WORDS.</strong>
+          <small>好きな言葉</small>
+        </a>
+        <a
+          class="tile archive"
+          href="/archive/"
+          data-reveal
+          data-destination="ARCHIVE."
+        >
+          <span class="tile-arrow" aria-hidden="true">
+            ↗
+          </span>
+          <strong>ARCHIVE.</strong>
+          <small>興味・感性の記録</small>
+        </a>
+        <a class="tile now" href="/now/" data-reveal data-destination="NOW.">
+          <span class="tile-arrow" aria-hidden="true">
+            ↗
+          </span>
+          <strong>NOW.</strong>
+          <small>今、取り組んでいること</small>
+        </a>
+      </div>
+    </section>
+  </div>
 </BaseLayout>

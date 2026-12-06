@@ -1,5 +1,4 @@
 import type { APIRoute } from "astro";
-import { getCollection } from "astro:content";
 import { getPosts } from "../lib/content";
 
 const sections = [
@@ -14,15 +13,11 @@ const sections = [
 ];
 
 export const GET: APIRoute = async ({ site }) => {
-  const [works, posts] = await Promise.all([
-    getCollection("works"),
-    getPosts(),
-  ]);
+  const posts = await getPosts();
   const paths = [
     "/",
     ...sections.map((section) => `/${section}/`),
     "/blog/",
-    ...works.map((work) => `/works/${encodeURIComponent(work.id)}/`),
     ...posts.map((post) => `/blog/${encodeURIComponent(post.id)}/`),
   ];
   const locations = paths.map(

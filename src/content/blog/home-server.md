@@ -3,7 +3,6 @@ title: 古いノートPCで自宅サーバーを立ててみた💪🏽
 description: ThinkPad X240 に Ubuntu Server を入れて、自宅サーバーとして動かすまでの道のり
 publishedAt: 2026-10-16
 tags: [infra, linux]
-relatedWork: homestat
 ---
 
 ## なぜ自宅サーバーを立てたか
@@ -53,4 +52,4 @@ SSH が切れると、その中で動かしていたプログラムも一緒に�
 
 ## 次にやること
 
-[homestat](/works/homestat/) を実装して運用していきたい。
+homestat を実装して運用していきたい。

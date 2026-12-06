@@ -1,5 +1,89 @@
 ---
+import music from "../../assets/archive/music.webp";
+import design from "../../assets/archive/design.webp";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const musicSearch = (query: string) =>
+  `https://open.spotify.com/search/${encodeURIComponent(query)}`;
+
+type ArchiveItem = {
+  title: string;
+  subtitle?: string;
+  href: string;
+  cell: number;
+};
+
+const collections: {
+  title: string;
+  art: typeof music;
+  columns: number;
+  groups: { title: string; items: ArchiveItem[] }[];
+}[] = [
+  {
+    title: "MUSIC.",
+    art: music,
+    columns: 3,
+    groups: [
+      {
+        title: "ARTISTS",
+        items: [
+          { title: "＝LOVE", href: musicSearch("＝LOVE"), cell: 0 },
+          { title: "CANDY TUNE", href: musicSearch("CANDY TUNE"), cell: 1 },
+          { title: "FRUITS ZIPPER", href: musicSearch("FRUITS ZIPPER"), cell: 2 },
+          { title: "iLiFE!", href: musicSearch("iLiFE!"), cell: 3 },
+        ],
+      },
+      {
+        title: "SONGS",
+        items: [
+          {
+            title: "アカシア",
+            subtitle: "BUMP OF CHICKEN",
+            href: musicSearch("アカシア BUMP OF CHICKEN"),
+            cell: 4,
+          },
+          {
+            title: "光るなら",
+            subtitle: "Goose house",
+            href: musicSearch("光るなら Goose house"),
+            cell: 5,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    title: "DESIGN.",
+    art: design,
+    columns: 2,
+    groups: [
+      {
+        title: "WEBSITES / BRANDS",
+        items: [
+          { title: "NOTA", subtitle: "nota.com", href: "https://nota.com/", cell: 0 },
+          {
+            title: "NOT A HOTEL",
+            subtitle: "notahotel.com",
+            href: "https://notahotel.com/",
+            cell: 1,
+          },
+          {
+            title: "Nothing",
+            subtitle: "nothing.tech",
+            href: "https://nothing.tech/",
+            cell: 2,
+          },
+          {
+            title: "nendo",
+            subtitle: "www.nendo.jp",
+            href: "https://www.nendo.jp/",
+            cell: 3,
+          },
+        ],
+      },
+    ],
+  },
+];
 ---
 
 <BaseLayout
@@ -13,145 +97,49 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     <h1>ARCHIVE.</h1>
     <p class="lead">好きなもの。</p>
     <div class="collections">
-      <section class="collection">
-        <h2>MUSIC.</h2>
-        <div class="collection-group">
-          <h3 class="mono">ARTISTS</h3>
-          <div class="collection-items">
-            <a
-              class="collection-item"
-              href="https://open.spotify.com/search/%EF%BC%9DLOVE"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div>
-                <strong>＝LOVE</strong>
+      {collections.map(({ title, art, columns, groups }) => (
+        <section class="collection">
+          <h2>{title}</h2>
+          {groups.map((group) => (
+            <div class="collection-group">
+              <h3 class="mono">{group.title}</h3>
+              <div class="collection-items">
+                {group.items.map(({ title, subtitle, href, cell }) => (
+                  <a
+                    class="collection-item"
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="collection-art">
+                      <img
+                        src={art.src}
+                        width={art.width}
+                        height={art.height}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        style={{
+                          width: `${columns * 100}%`,
+                          left: `${-(cell % columns) * 100}%`,
+                          top: `${-Math.floor(cell / columns) * 100}%`,
+                        }}
+                      />
+                    </span>
+                    <span>
+                      <strong>{title}</strong>
+                      {subtitle && <small>{subtitle}</small>}
+                    </span>
+                    <span class="collection-arrow" aria-hidden="true">↗</span>
+                  </a>
+                ))}
               </div>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a
-              class="collection-item"
-              href="https://open.spotify.com/search/CANDY%20TUNE"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div>
-                <strong>CANDY TUNE</strong>
-              </div>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a
-              class="collection-item"
-              href="https://open.spotify.com/search/FRUITS%20ZIPPER"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div>
-                <strong>FRUITS ZIPPER</strong>
-              </div>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a
-              class="collection-item"
-              href="https://open.spotify.com/search/iLiFE%21"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div>
-                <strong>iLiFE!</strong>
-              </div>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-        <div class="collection-group">
-          <h3 class="mono">SONGS</h3>
-          <div class="collection-items">
-            <a
-              class="collection-item"
-              href="https://open.spotify.com/search/%E3%82%A2%E3%82%AB%E3%82%B7%E3%82%A2%20BUMP%20OF%20CHICKEN"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div>
-                <strong>アカシア</strong>
-                <small>BUMP OF CHICKEN</small>
-              </div>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a
-              class="collection-item"
-              href="https://open.spotify.com/search/%E5%85%89%E3%82%8B%E3%81%AA%E3%82%89%20Goose%20house"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div>
-                <strong>光るなら</strong>
-                <small>Goose house</small>
-              </div>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </section>
-      <section class="collection">
-        <h2>DESIGN.</h2>
-        <div class="collection-group">
-          <h3 class="mono">WEBSITES / BRANDS</h3>
-          <div class="collection-items">
-            <a
-              class="collection-item"
-              href="https://nota.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div>
-                <strong>NOTA</strong>
-                <small>nota.com</small>
-              </div>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a
-              class="collection-item"
-              href="https://notahotel.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div>
-                <strong>NOT A HOTEL</strong>
-                <small>notahotel.com</small>
-              </div>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a
-              class="collection-item"
-              href="https://nothing.tech/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div>
-                <strong>Nothing</strong>
-                <small>nothing.tech</small>
-              </div>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a
-              class="collection-item"
-              href="https://www.nendo.jp/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div>
-                <strong>nendo</strong>
-                <small>www.nendo.jp</small>
-              </div>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </section>
+            </div>
+          ))}
+        </section>
+      ))}
       <p class="collection-note">
-        音楽のリンクはSpotifyの検索ページを開きます。
+        サムネイルは各項目をイメージしたオリジナル画像です。音楽のリンクはSpotifyの検索ページを開きます。
       </p>
     </div>
   </section>

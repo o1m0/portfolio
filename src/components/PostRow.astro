@@ -1,8 +1,8 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import type { CollectionEntry } from "astro:content";
 
 interface Props {
-  post: CollectionEntry<'blog'>;
+  post: CollectionEntry<"blog">;
   // 一覧ページでは説明文も出す。トップでは出さない
   showDescription?: boolean;
 }
@@ -11,15 +11,19 @@ const { post, showDescription = false } = Astro.props;
 const { title, description, publishedAt, tags, draft } = post.data;
 ---
 
-<a class="row" href={`/blog/${post.id}/`}>
-  <time datetime={publishedAt.toISOString()}>{publishedAt.toLocaleDateString('ja-JP')}</time>
+<a class="row" href={`/blog/${post.id}/`} data-destination={title}>
+  <time datetime={publishedAt.toISOString()}>
+    {publishedAt.toLocaleDateString("ja-JP")}
+  </time>
   <div class="body">
     <span class="title">
       {title}
       {draft && <span class="draft">下書き</span>}
     </span>
     {showDescription && <p class="description">{description}</p>}
-    {showDescription && <p class="tags">{tags.map((tag) => `#${tag}`).join('  ')}</p>}
+    {showDescription && (
+      <p class="tags">{tags.map((tag) => `#${tag}`).join("  ")}</p>
+    )}
   </div>
 </a>
 
@@ -45,11 +49,12 @@ const { title, description, publishedAt, tags, draft } = post.data;
     font-size: 0.875rem;
   }
   .title {
-    font-weight: 700;
+    font-weight: 500;
     transition: color 0.2s;
   }
   .row:hover .title {
-    color: var(--color-accent-text);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
   }
   .draft {
     margin-left: 8px;

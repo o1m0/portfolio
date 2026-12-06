@@ -1,8 +1,5 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getWorks } from "../../lib/content";
-
-const works = await getWorks();
 ---
 
 <BaseLayout
@@ -13,46 +10,48 @@ const works = await getWorks();
     <a class="back mono" href="/">
       ← INDEX
     </a>
-    <h1>WORKS.</h1>
-    <p class="lead">制作物・活動の記録。</p>
+    <div class="works-heading">
+      <h1>WORKS.</h1>
+      <p class="lead">制作物・活動の記録。</p>
+    </div>
     <div class="entries">
-      <article class="entry">
-        <div class="meta">01 / 活動中</div>
-        <h2>TSUKUMIYA.</h2>
-        <p>
-          小中学生にプログラミング体験を届ける学生団体。代表として、仲間と活動を企画・運営しています。
-        </p>
-        <a
-          class="external"
-          href="https://tsukumiya.jp"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          公式サイト ↗
-        </a>
+      <article class="entry work-feature">
+        <div class="work-plate">
+          <h2 id="tsukumiya">TSUKUMIYA.</h2>
+        </div>
+        <div class="work-info">
+          <div class="meta">01 / 活動中</div>
+          <p>
+            小中学生にプログラミング体験を届ける学生団体。代表として、仲間と活動を企画・運営しています。
+          </p>
+          <a
+            class="external"
+            href="https://tsukumiya.jp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            公式サイト ↗
+          </a>
+        </div>
       </article>
-      <article class="entry">
-        <div class="meta">02 / 開発中</div>
-        <h2>CODE EDITOR.</h2>
-        <p>
-          ブラウザでHTML・CSS・JavaScriptを試せる、小中学生向けのプログラミング学習環境。つくみやの活動に向けて開発中です。
-        </p>
+      <article class="entry work-feature">
+        <div class="work-info">
+          <div class="meta">02 / 開発中</div>
+          <h2>CODE EDITOR.</h2>
+          <p>
+            ブラウザでHTML・CSS・JavaScriptを試せる、小中学生向けのプログラミング学習環境。つくみやの活動に向けて開発中です。
+          </p>
+        </div>
       </article>
-      <article class="entry">
-        <div class="meta">03 / 制作中</div>
-        <h2>0BA.DEV</h2>
-        <p>
-          作品や興味、日々考えたことを集める個人サイト。スマホを中心に、黒と白でデザインしています。
-        </p>
+      <article class="entry work-feature">
+        <div class="work-info">
+          <div class="meta">03 / 制作中</div>
+          <h2>0BA.DEV</h2>
+          <p>
+            作品や興味、日々考えたことを集める個人サイト。スマホを中心に、黒と白でデザインしています。
+          </p>
+        </div>
       </article>
-      {works.map(({ id, data }) => (
-        <article class="entry">
-          <h2>
-            <a href={`/works/${id}/`}>{data.title} ↗</a>
-          </h2>
-          <p>{data.summary}</p>
-        </article>
-      ))}
     </div>
   </section>
 </BaseLayout>

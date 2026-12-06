@@ -1,37 +1,77 @@
-(() => {
-  const button = document.querySelector(".menu-toggle"),
-    nav = document.getElementById("site-nav");
-  if (!button || !nav) return;
-  function close() {
-    nav.hidden = true;
-    button.setAttribute("aria-expanded", "false");
-    button.querySelector("span").textContent = "＋";
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const root = document.documentElement;
+const revealEase = "cubic-bezier(.22,1,.36,1)";
+const wipeEase = "cubic-bezier(.76,0,.24,1)";
+const transitionKey = "haru-transition";
+
+const menu = document.querySelector(".menu-panel");
+const terminal = document.getElementById("terminal");
+const menuToggle = menu.querySelector("summary");
+const menuNav = menu.querySelector("nav");
+let menuExit;
+
+function finishMenuClose() {
+  menu.open = false;
+  menuExit?.cancel();
+  menuExit = undefined;
+  menuNav.inert = false;
+}
+
+function closeMenu() {
+  if (menuExit) return;
+  if (reducedMotion.matches || typeof menuNav.animate !== "function") {
+    finishMenuClose();
+    return;
   }
-  close();
-  button.hidden = false;
-  button.addEventListener("click", () => {
-    if (!nav.hidden) {
-      close();
-      return;
-    }
-    nav.hidden = false;
-    button.setAttribute("aria-expanded", "true");
-    button.querySelector("span").textContent = "−";
-  });
-  nav.addEventListener("click", (e) => {
-    if (e.target.closest("a")) close();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (
-      e.key === "Escape" &&
-      !nav.hidden &&
-      !document.querySelector("#terminal[open]")
-    ) {
-      close();
-      button.focus();
-    }
-  });
-})();
+
+  const { clipPath, transform } = getComputedStyle(menuNav);
+  const exit = menuNav.animate(
+    [
+      { clipPath: clipPath === "none" ? "inset(0)" : clipPath, transform },
+      { clipPath: "inset(0 0 0 100%)", transform: "translateX(1rem)" },
+    ],
+    { duration: 190, easing: "cubic-bezier(.4,0,.85,.55)", fill: "forwards" },
+  );
+  menuExit = exit;
+  menuNav.inert = true;
+  exit.finished.then(
+    () => {
+      if (menuExit === exit) finishMenuClose();
+    },
+    () => {},
+  );
+}
+
+menuToggle.addEventListener("click", (event) => {
+  if (!menu.open) return;
+  event.preventDefault();
+  if (menuExit) {
+    menuExit.cancel();
+    menuExit = undefined;
+    menuNav.inert = false;
+  } else closeMenu();
+});
+menuNav.addEventListener("click", (event) => {
+  if (
+    !event.defaultPrevented &&
+    event.button === 0 &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey &&
+    event.target.closest("a")
+  )
+    finishMenuClose();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.open && !terminal.open) {
+    menuToggle.focus();
+    closeMenu();
+  }
+});
+reducedMotion.addEventListener("change", () => {
+  if (reducedMotion.matches && menuExit) finishMenuClose();
+});
 
 (() => {
   function updateAges() {
@@ -70,7 +110,7 @@ function setupTerminal(navigate) {
   const routes = new Map(
     [...dialog.querySelectorAll("[data-route]")].map((a) => [
       a.dataset.route,
-      a.getAttribute("href"),
+      a,
     ]),
   );
   const history = [];
@@ -121,12 +161,12 @@ function setupTerminal(navigate) {
     const target = c === "index" ? "home" : c === "thoughts" ? "notes" : c;
     if (routes.has(target)) {
       dialog.close();
-      const url = routes.get(target);
-      if (new URL(url, location.href).pathname === location.pathname) {
+      const link = routes.get(target);
+      if (new URL(link.href).pathname === location.pathname) {
         window.scrollTo(0, 0);
         return;
       }
-      navigate(url);
+      navigate(link.href, link.dataset.destination);
       return;
     }
     log(raw, "Command not found. Try help.");
@@ -135,6 +175,7 @@ function setupTerminal(navigate) {
   open.addEventListener("click", () => {
     if (!dialog.open) dialog.showModal();
     close.focus();
+    glitch(dialog.querySelector("h2"));
   });
   close.addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => open.focus());
@@ -159,150 +200,351 @@ function setupTerminal(navigate) {
   log("help", [...routes.keys(), "whoami", "history", "clear"].join(" / "));
 }
 
-/* Motion: transform/opacity only; normal navigation without JS. */
-(() => {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const wipe = document.createElement("div");
-  wipe.id = "page-wipe";
-  wipe.setAttribute("aria-hidden", "true");
-  document.body.append(wipe);
-  const ease = "cubic-bezier(.65,0,.35,1)";
-  let observer,
-    navigating = false;
-  const canAnimate = () =>
-    !reduced.matches && typeof wipe.animate === "function";
-  function reset() {
-    wipe.getAnimations().forEach((a) => a.cancel());
-    wipe.style.transform = "translateX(-101%)";
-    wipe.classList.remove("active");
-    navigating = false;
+function glitch(element) {
+  if (reducedMotion.matches || typeof element?.animate !== "function") return;
+  element.classList.remove("glitch");
+  void element.offsetWidth;
+  element.classList.add("glitch");
+}
+
+function easeProgress(value) {
+  const t = Math.min(1, Math.max(0, value));
+  return t * t * (3 - 2 * t);
+}
+
+function setupOpening(hero) {
+  const intro = document.querySelector(".identity");
+  const directory = document.getElementById("directory");
+  const copy = hero.querySelector(".hero-copy");
+  const compact = matchMedia("(max-width: 46rem)");
+  let heroHeight = 1;
+  let copyBottom = 0;
+  let introTop = 0;
+  let directoryTop = 0;
+
+  function measure() {
+    const y = window.scrollY;
+    heroHeight = Math.max(hero.offsetHeight, 1);
+    copyBottom =
+      hero.getBoundingClientRect().top + y + copy.offsetTop + copy.offsetHeight;
+    introTop = intro.getBoundingClientRect().top + y;
+    directoryTop = directory.getBoundingClientRect().top + y;
   }
-  async function move(from, to, duration) {
-    if (!canAnimate()) {
-      wipe.style.transform = to;
-      return;
+
+  function draw(y) {
+    if (reducedMotion.matches) return;
+    const view = window.innerHeight;
+    const edge = y + view;
+    const travel = Math.min(144, Math.max(90, view * 0.17));
+    const incoming = (edge - introTop - 14) / travel;
+    hero.style.setProperty(
+      "--photo-shift",
+      `${(compact.matches ? 12 : 23) * easeProgress(y / heroHeight)}px`,
+    );
+    hero.style.setProperty(
+      "--copy-exit",
+      easeProgress((y - copyBottom + view * 0.2) / (view * 0.16)),
+    );
+    hero.style.setProperty("--rail-exit", easeProgress(y / (view * 0.22)));
+    intro.style.setProperty("--intro-label", easeProgress(incoming / 0.62));
+    intro.style.setProperty(
+      "--intro-first",
+      easeProgress((incoming - 0.18) / 0.82),
+    );
+    intro.style.setProperty(
+      "--intro-second",
+      easeProgress((incoming - 0.43) / 0.82),
+    );
+    directory.style.setProperty(
+      "--index-entry",
+      easeProgress((edge - directoryTop - 32) / 100),
+    );
+  }
+
+  return { measure, draw };
+}
+
+function setupMotion() {
+  const hero = document.querySelector(".hero");
+  const opening = hero && setupOpening(hero);
+  const header = document.querySelector(".masthead");
+  const progress = document.querySelector(".scroll-progress");
+  const content = document.querySelector("main");
+  let frame = 0;
+  let lastY = Math.max(0, window.scrollY);
+  let lastDirection = 0;
+  let directionStart = lastY;
+  let pageLength = 0;
+
+  function drawScroll() {
+    frame = 0;
+    const y = Math.max(0, window.scrollY);
+    const direction = Math.sign(y - lastY);
+    if (direction && direction !== lastDirection) {
+      lastDirection = direction;
+      directionStart = lastY;
     }
-    wipe.style.transform = from;
-    const a = wipe.animate([{ transform: from }, { transform: to }], {
-      duration,
-      easing: ease,
-      fill: "forwards",
-    });
-    try {
-      await a.finished;
-    } catch {}
-    wipe.style.transform = to;
-    a.cancel();
-  }
-  async function cover() {
-    if (!canAnimate()) return;
-    wipe.classList.add("active");
-    await move("translateX(-101%)", "translateX(0)", 240);
-  }
-  async function uncover() {
-    if (canAnimate()) await move("translateX(0)", "translateX(101%)", 320);
-    reset();
-  }
-  function enhance(root) {
-    if (observer) observer.disconnect();
-    const hero = root.querySelector(".hero");
-    if (hero) {
-      hero.classList.remove("motion-hero");
-      void hero.offsetWidth;
-      if (!reduced.matches) hero.classList.add("motion-hero");
+    if (y <= 36 || reducedMotion.matches || menu.open || terminal.open) {
+      delete header.dataset.hidden;
+    } else if (lastDirection > 0 && y - directionStart > 28 && y > 150) {
+      header.dataset.hidden = "";
+    } else if (lastDirection < 0 && directionStart - y > 12) {
+      delete header.dataset.hidden;
     }
-    if (reduced.matches || !("IntersectionObserver" in window) || !canAnimate())
-      return;
+    header.toggleAttribute("data-scrolled", y > 8);
+    progress.style.transform = `scaleX(${Math.min(1, y / Math.max(pageLength, 1))})`;
+    opening?.draw(y);
+    lastY = y;
+  }
+  function requestScrollDraw() {
+    if (!frame) frame = requestAnimationFrame(drawScroll);
+  }
+  function measure() {
+    pageLength = Math.max(0, root.scrollHeight - window.innerHeight);
+    opening?.measure();
+    requestScrollDraw();
+  }
+  window.addEventListener("scroll", requestScrollDraw, { passive: true });
+  window.addEventListener("resize", measure);
+  if (typeof ResizeObserver === "function") {
+    const resize = new ResizeObserver(measure);
+    resize.observe(content);
+    resize.observe(header);
+  }
+  measure();
+
+  function reveal() {
+    if (reducedMotion.matches) return;
+    hero?.classList.add("motion-hero");
+    for (const element of document.querySelectorAll("[data-photo-mask]")) {
+      element.classList.add("photo-reveal");
+    }
+    const heading = document.querySelector(".detail h1, .legacy-content h1");
+    if (heading && typeof heading.animate === "function") {
+      heading.animate(
+        [{ transform: "translateY(.45rem)" }, { transform: "none" }],
+        {
+          duration: 455,
+          easing: revealEase,
+        },
+      );
+    }
+  }
+
+  let observer;
+  if (
+    !reducedMotion.matches &&
+    typeof IntersectionObserver === "function" &&
+    typeof Element.prototype.animate === "function"
+  ) {
     observer = new IntersectionObserver(
       (entries) => {
-        let index = 0;
+        let order = 0;
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          const tile = entry.target;
-          observer.unobserve(tile);
-          if (tile.matches(":focus-within")) continue;
-          tile.animate(
-            [
-              { opacity: 0, transform: "translateY(16px)" },
-              { opacity: 1, transform: "translateY(0)" },
-            ],
+          observer.unobserve(entry.target);
+          if (entry.target.matches(":focus-within")) continue;
+          if (entry.target.matches(".tile")) entry.target.dataset.inView = "";
+          const animation = entry.target.animate(
+            [{ transform: "translateY(.65rem)" }, { transform: "none" }],
             {
-              duration: 480,
-              delay: Math.min(index++ * 65, 195),
-              easing: "cubic-bezier(.22,1,.36,1)",
+              duration: 490,
+              delay: Math.min(order++ * 32, 96),
+              easing: revealEase,
               fill: "backwards",
             },
           );
+          const cancel = () => animation.cancel();
+          entry.target.addEventListener("focusin", cancel, { once: true });
+          animation.finished
+            .catch(() => {})
+            .finally(() => entry.target.removeEventListener("focusin", cancel));
         }
       },
       { threshold: 0.12 },
     );
-    root.querySelectorAll(".tile").forEach((tile) => {
-      observer.observe(tile);
-      tile.addEventListener(
-        "focusin",
-        () => tile.getAnimations().forEach((a) => a.cancel()),
-        { once: true },
-      );
-    });
+    for (const element of document.querySelectorAll(
+      "[data-reveal], .entry, .profile, .collection",
+    )) {
+      observer.observe(element);
+    }
   }
-  async function navigate(url) {
-    if (navigating) return;
-    if (!canAnimate()) {
-      location.assign(url);
+
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) {
+      observer?.disconnect();
+      for (const animation of content.getAnimations?.({ subtree: true }) ?? [])
+        animation.cancel();
+    }
+    requestScrollDraw();
+  });
+
+  return reveal;
+}
+
+function setupCursor() {
+  const ring = document.querySelector(".pointer-ring");
+  const desktop = matchMedia(
+    "(hover: hover) and (pointer: fine) and (min-width: 64rem) and (prefers-reduced-motion: no-preference) and (forced-colors: none)",
+  );
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  let target;
+  const hide = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    delete root.dataset.pointer;
+  };
+  function draw() {
+    frame = 0;
+    if (
+      target.closest("input, textarea, select, [contenteditable], dialog[open]")
+    ) {
+      hide();
       return;
     }
-    navigating = true;
-    await cover();
-    try {
-      sessionStorage.setItem("haru-wipe", "1");
-    } catch {}
-    location.assign(url);
+    root.dataset.pointer = target.closest("a[href], button, summary")
+      ? "action"
+      : "rest";
+    ring.style.transform = `translate3d(${x}px, ${y}px, 0)`;
   }
-  setupTerminal(navigate);
-  document.addEventListener("click", (e) => {
+  document.addEventListener(
+    "pointermove",
+    (event) => {
+      if (
+        !desktop.matches ||
+        event.pointerType !== "mouse" ||
+        !(event.target instanceof Element)
+      )
+        return;
+      x = event.clientX;
+      y = event.clientY;
+      target = event.target;
+      if (!frame) frame = requestAnimationFrame(draw);
+    },
+    { passive: true },
+  );
+  root.addEventListener("pointerleave", hide);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Tab") hide();
+  });
+  window.addEventListener("blur", hide);
+  desktop.addEventListener("change", hide);
+}
+
+function setupTransitions(reveal) {
+  const panel = document.querySelector(".page-transition");
+  const title = panel.querySelector(".transition-title");
+  let animation;
+  const supportsMotion = () =>
+    !reducedMotion.matches && typeof panel.animate === "function";
+
+  function reset() {
+    animation?.cancel();
+    animation = undefined;
+    delete panel.dataset.active;
+    delete root.dataset.arriving;
+  }
+
+  function play(label, from, to, duration) {
+    reset();
+    title.textContent = label;
+    panel.dataset.active = "";
+    const motion = panel.animate(
+      [
+        { transform: `translateX(${from})` },
+        { transform: `translateX(${to})` },
+      ],
+      { duration, easing: wipeEase, fill: "both" },
+    );
+    animation = motion;
+    return motion;
+  }
+
+  function prepare(url, label) {
+    if (!supportsMotion() || !label) return;
+    try {
+      sessionStorage.setItem(
+        transitionKey,
+        JSON.stringify({
+          path: new URL(url).pathname,
+          label,
+          time: Date.now(),
+        }),
+      );
+    } catch {}
+    const outgoing = play(label, "-101%", "0", 210);
+    // The browser starts loading immediately. If a navigation takes longer,
+    // clear the outgoing panel so it cannot cover an interactive page.
+    outgoing.finished
+      .catch(() => {})
+      .then(() => {
+        if (animation === outgoing) reset();
+      });
+  }
+
+  document.addEventListener("click", (event) => {
     if (
-      e.defaultPrevented ||
-      e.button !== 0 ||
-      e.metaKey ||
-      e.ctrlKey ||
-      e.shiftKey ||
-      e.altKey
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
     )
       return;
-    const a = e.target.closest("a[href]");
-    if (!a || a.target || a.hasAttribute("download")) return;
-    const url = new URL(a.href, location.href);
+    const link = event.target.closest("a[href]");
+    if (!link || link.target || link.hasAttribute("download")) return;
+    const url = new URL(link.href);
     if (
       url.origin !== location.origin ||
       url.pathname === location.pathname ||
       url.hash
     )
       return;
-    e.preventDefault();
-    navigate(url.href);
+    const label = (link.dataset.destination || link.textContent)
+      .replace(/\s+/g, " ")
+      .replace(/\s*↗$/, "")
+      .trim();
+    prepare(url.href, label);
   });
-  let entered = false;
-  try {
-    entered = sessionStorage.getItem("haru-wipe") === "1";
-    sessionStorage.removeItem("haru-wipe");
-  } catch {}
-  if (entered && canAnimate()) {
-    wipe.style.transform = "translateX(0)";
-    wipe.classList.add("active");
-    requestAnimationFrame(() => uncover().then(() => enhance(document)));
-  } else enhance(document);
-  window.addEventListener("pageshow", (e) => {
-    if (e.persisted) {
-      reset();
-      enhance(document);
-    }
+
+  function enter() {
+    let stored;
+    try {
+      stored = JSON.parse(sessionStorage.getItem(transitionKey) || "null");
+      sessionStorage.removeItem(transitionKey);
+    } catch {}
+    if (
+      supportsMotion() &&
+      stored?.path === location.pathname &&
+      Date.now() - stored.time < 5000
+    ) {
+      const incoming = play(stored.label, "0", "101%", 315);
+      incoming.finished
+        .catch(() => {})
+        .then(() => {
+          if (animation === incoming) reset();
+        });
+    } else reset();
+    reveal();
+  }
+
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) reset();
   });
-  reduced.addEventListener?.("change", () => {
-    if (reduced.matches) {
-      reset();
-      document.getAnimations().forEach((a) => a.cancel());
-      if (observer) observer.disconnect();
-    }
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) reset();
   });
-})();
+  enter();
+
+  return (url, label) => {
+    prepare(url, label);
+    location.assign(url);
+  };
+}
+
+const reveal = setupMotion();
+setupTerminal(setupTransitions(reveal));
+setupCursor();
