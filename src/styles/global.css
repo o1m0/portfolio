@@ -1038,6 +1038,20 @@ footer .meta {
     filter: grayscale(0);
   }
 }
+@media (hover: none), (pointer: coarse) {
+  .collection-items {
+    padding-bottom: 2rem;
+  }
+  .collection-item:nth-child(even) {
+    top: 2rem;
+  }
+  .collection-art img {
+    transition: filter 0.32s var(--ease-out);
+  }
+  .collection-art[data-centered] img {
+    filter: grayscale(0);
+  }
+}
 .collection-group[data-format="portrait"] .collection-art img {
   object-position: var(--art-position, center 36%);
 }
@@ -1222,7 +1236,8 @@ footer .meta {
       height 0.24s var(--ease-out),
       margin 0.24s var(--ease-out);
   }
-  html[data-pointer="action"] :is(a[href], button, summary):hover {
+  html[data-pointer],
+  html[data-pointer] * {
     cursor: none;
   }
   html[data-pointer="action"] .pointer-ring {

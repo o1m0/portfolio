@@ -39,7 +39,7 @@ MENUは右端から開く。Escapeキーで閉じ、MENUにフォーカスを戻
 
 ## ARCHIVE の画像出典
 
-画像は公式サイトやレーベルが公開している配信元を参照し、通常はモノクロで表示する。マウスを重ねるか、キーボードで項目にフォーカスすると元の色が戻る。楽曲ジャケットは全体を掲載する。
+画像は公式サイトやレーベルが公開している配信元を参照し、通常はモノクロで表示する。マウスを重ねるか、キーボードで項目にフォーカスすると元の色が戻る。タッチ端末では画面中央に近いサムネイル1枚に色が戻る。楽曲ジャケットは全体を掲載する。
 
 - アーティスト写真は [＝LOVE](https://equal-love.jp/)、[CANDY TUNE](https://asobisystem.com/talent/CANDYTUNE/)、[FRUITS ZIPPER](https://asobisystem.com/talent/fruitszipper/)、[iLiFE!](https://ilife-heroines.com/profile/) の公式サイト・所属事務所。
 - ジャケットは [BUMP OF CHICKEN公式の「アカシア / Gravity」](https://www.bumpofchicken.com/discographies/87) と [Sony Musicの「光るなら」](https://www.sonymusic.co.jp/artist/goosehouse/discography/SRCL-8640)。
@@ -47,6 +47,6 @@ MENUは右端から開く。Escapeキーで閉じ、MENUにフォーカスを戻
 
 ## SEO と公開
 
-各ページの title と description を共通レイアウトへ渡す。canonical とサイトマップは Astro の `site` に設定した `https://0ba.dev` を基準に生成する。Open Graph と Xカードには v0.5 原本の横長画像（1200×630）を使用する。SVG・ICOファビコンとホーム画面用PNGも原本の素材を使用する。サイトマップには公開ページと記事を含め、robots.txt から参照する。
+各ページの title と description を共通レイアウトへ渡す。canonical とサイトマップは Astro の `site` に設定した `https://0ba.dev` を基準に生成する。Open Graph と Xカードには v0.5 原本の横長画像（1200×630）を使用する。SVG・ICOファビコンとホーム画面用PNGには白地に黒の「H.」を使用する。サイトマップには公開ページと記事を含め、robots.txt から参照する。
 
 Astro 7 の静的出力を Cloudflare Workers が配信する。Worker 名と配信ディレクトリは `wrangler.jsonc`、ハッシュ付きビルドアセットのキャッシュは `public/_headers` に記述する。通常の本番更新は GitHub と連携した Workers Builds を使う。

@@ -280,6 +280,48 @@ function setupMotion() {
   return reveal;
 }
 
+function setupArchiveColor() {
+  const images = [...document.querySelectorAll(".collection-art")];
+  if (!images.length) return;
+  const touch = matchMedia("(hover: none), (pointer: coarse)");
+  let selected;
+  let frame = 0;
+
+  function update() {
+    frame = 0;
+    let next;
+    let distance = innerHeight * 0.22;
+    if (touch.matches) {
+      for (const image of images) {
+        const rect = image.getBoundingClientRect();
+        const delta = Math.abs(rect.top + rect.height / 2 - innerHeight / 2);
+        if (delta < distance) {
+          distance = delta;
+          next = image;
+        }
+      }
+    }
+    if (next === selected) return;
+    selected?.removeAttribute("data-centered");
+    next?.setAttribute("data-centered", "");
+    selected = next;
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  function configure() {
+    window.removeEventListener("scroll", schedule);
+    window.removeEventListener("resize", schedule);
+    if (touch.matches) {
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+    }
+    schedule();
+  }
+  touch.addEventListener("change", configure);
+  configure();
+}
+
 function setupCursor() {
   const ring = document.querySelector(".pointer-ring");
   const desktop = matchMedia(
@@ -441,3 +483,4 @@ function setupTransitions(reveal) {
 const reveal = setupMotion();
 setupTransitions(reveal);
 setupCursor();
+setupArchiveColor();
