@@ -1,0 +1,112 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="ABOUT. | HARU."
+  description="大庭羽流（HARU.）のプロフィールと自己紹介。"
+>
+  <section class="detail detail-about">
+    <a class="back mono" href="/">
+      ← INDEX
+    </a>
+    <h1>ABOUT.</h1>
+    <p class="lead">HARU. / Developer</p>
+    <img
+      class="portrait"
+      src="/images/haru.webp"
+      alt="広い空の下、岩場で両腕を広げるハル"
+      width="1080"
+      height="1440"
+      decoding="async"
+    />
+    <section class="profile">
+      <div class="meta">PROFILE / 001</div>
+      <h2 class="profile-name">大庭 羽流</h2>
+      <dl class="profile-data">
+        <div>
+          <dt>NAME</dt>
+          <dd>大庭 羽流</dd>
+        </div>
+        <div>
+          <dt>BIRTH</dt>
+          <dd>2005.10.29</dd>
+        </div>
+        <div>
+          <dt>AGE</dt>
+          <dd>
+            <span data-birth="2005-10-29">—</span>
+          </dd>
+        </div>
+        <div>
+          <dt>HOMETOWN</dt>
+          <dd>京都</dd>
+        </div>
+        <div>
+          <dt>UNIVERSITY</dt>
+          <dd>大阪工業大学 情報学部</dd>
+        </div>
+        <div>
+          <dt>ROLE</dt>
+          <dd>Developer / University Student</dd>
+        </div>
+        <div>
+          <dt>ORGANIZATION</dt>
+          <dd>つくみや / 代表</dd>
+        </div>
+        <div>
+          <dt>WEBSITE</dt>
+          <dd>0ba.dev</dd>
+        </div>
+      </dl>
+      <div class="meta">SOCIAL LINKS</div>
+      <div class="social-links">
+        <a
+          href="https://github.com/o1m0"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>GitHub</span>
+          <span class="mono">o1m0 ↗</span>
+        </a>
+        <a
+          href="https://www.instagram.com/0ba.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Instagram</span>
+          <span class="mono">@0ba.dev ↗</span>
+        </a>
+        <a
+          href="https://x.com/0ba_dev"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>X</span>
+          <span class="mono">@0ba_dev ↗</span>
+        </a>
+      </div>
+    </section>
+    <div class="entries">
+      <article class="entry">
+        <div class="meta">01 / BIOGRAPHY</div>
+        <h2>好奇心の赴くままに。</h2>
+        <p>
+          大学生。プログラミングが好きです。
+          技術、デザイン、経営。興味の赴くままに、さまざまなことに手を出しています。
+          現在は学生団体「つくみや」の代表として、仲間と面白いことを企画し、形にする活動をしています。
+          まだ知らないことも、つくりたいものも、たくさんあります。
+        </p>
+      </article>
+      <article class="entry">
+        <div class="meta">02 / PERSONALITY</div>
+        <h2>すべてが欲しい。 完璧を求めたい。 でも、適当に生きたい。</h2>
+        <p>欲張りで、理想が高くて、どこか適当。 そんな矛盾も、自分の一部。</p>
+      </article>
+      <article class="entry">
+        <div class="meta">03 / INTERESTS</div>
+        <h2>Technology. Design. Business. Philosophy.</h2>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

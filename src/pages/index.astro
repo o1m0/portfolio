@@ -1,280 +1,165 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PostRow from '../components/PostRow.astro';
-import SectionTitle from '../components/SectionTitle.astro';
-import WorkCard from '../components/WorkCard.astro';
-import { getPosts, getWorks } from '../lib/content';
-
-const skills = [
-  { label: '学習中', items: ['Go', 'Linux（Ubuntu Server）'] },
-  { label: '大学の授業で使用', items: ['C', 'Java', 'Python'] },
-  { label: 'このサイトで使用', items: ['Astro', 'TypeScript', 'Cloudflare Workers'] },
-  { label: 'ツール', items: ['Git', 'Tailscale', 'tmux'] },
-];
-
-const contacts = [
-  { label: 'Email', url: 'mailto:contact@0ba.dev' },
-  { label: 'GitHub', url: 'https://github.com/o1m0' },
-  { label: 'Zenn', url: 'https://zenn.dev/0ba_dev' },
-  { label: 'AtCoder', url: 'https://atcoder.jp/users/O1M0' },
-  { label: 'X', url: 'https://x.com/0ba_dev' },
-  { label: 'Instagram', url: 'https://www.instagram.com/0ba.dev/' },
-];
-
-// 一覧ページと同じ並び順で、新しいものを 3 件だけ出す
-const works = (await getWorks()).slice(0, 3);
-const posts = (await getPosts()).slice(0, 3);
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
-  title="Haru Oba (o1m0) | Portfolio"
-  description="Haru Oba のポートフォリオ。Go のバックエンドエンジニアを目指す学生です。インフラにも興味があり、自宅サーバーを運用しています。作品やブログを載せています。"
-  wide
+  title="HARU. — Life is an experiment."
+  description="大庭羽流（HARU.）の個人ポートフォリオ。制作物、技術実験、日々の記録、好きな音楽とデザイン。Life is an experiment."
 >
   <section class="hero">
-    <p class="role fade-up" style="--delay: 0ms">Backend ・ 学生エンジニア</p>
-    <h1 class="fade-up" style="--delay: 100ms">Haru Oba<span class="handle">(o1m0)</span></h1>
-    <p class="tagline fade-up" style="--delay: 250ms">気になったものには、<br />ぜんぶかじりつく。</p>
-    <p class="now fade-up" style="--delay: 400ms">
-      <span class="prompt" aria-hidden="true">$</span> now: building homestat in Go<span class="cursor" aria-hidden="true"></span>
-    </p>
+    <div class="meta">
+      <span>001 / PERSONAL PHILOSOPHY</span>
+      <span>V.0.5</span>
+    </div>
+    <div class="hero-frame">
+      <img
+        class="portrait"
+        src="/images/haru.webp"
+        alt="広い空の下、岩場で両腕を広げるハル"
+        width="1080"
+        height="1440"
+        decoding="async"
+      />
+      <div class="hero-copy">
+        <h1>
+          <span>
+            <b>LIFE IS AN</b>
+          </span>
+          <span>
+            <b>
+              EXPERIMENT<i>.</i>
+            </b>
+          </span>
+        </h1>
+        <div class="hero-sub">
+          <p>人生は実験だ。</p>
+          <span class="mono">01 — ∞</span>
+        </div>
+      </div>
+    </div>
+    <div class="meta photo-caption">
+      <span>FIG.01 / DAILY LIFE</span>
+      <span>MONOCHROME</span>
+    </div>
   </section>
-
-  <section class="section" data-reveal>
-    <SectionTitle num="01" title="About" />
-    <div class="section-body">
+  <section class="intro">
+    <div class="identity">
+      <div>
+        <strong>HARU.</strong>
+        <span class="mono">DEVELOPER / STUDENT</span>
+      </div>
       <p>
-        大阪工業大学 情報学部の 3 年生です。Go のバックエンドエンジニアを目指して勉強しています。
-        今は、古いノート PC で立てた自宅サーバーを触りながら、Linux やネットワークを学び直しています。
+        好奇心の赴くままに。
+        <br />
+        考え、つくり、遊ぶ。
       </p>
     </div>
   </section>
-
-  <section class="section" data-reveal>
-    <SectionTitle num="02" title="Skills" />
-    <div class="section-body">
-      <dl class="skills">
-        {
-          skills.map((group) => (
-            <div class="skill-row">
-              <dt>{group.label}</dt>
-              <dd>{group.items.join(' / ')}</dd>
-            </div>
-          ))
-        }
-      </dl>
+  <section class="directory">
+    <div class="meta directory-head">
+      <span>INDEX / 007</span>
+      <span>↘</span>
     </div>
-  </section>
-
-  <section class="section" data-reveal>
-    <SectionTitle num="03" title="Works" />
-    <div class="section-body">
-      <ul class="plain">
-        {
-          works.map((work) => (
-            <li>
-              <WorkCard work={work} />
-            </li>
-          ))
-        }
-      </ul>
-      <a class="more" href="/works/">すべての作品 <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <section class="section" data-reveal>
-    <SectionTitle num="04" title="Blog" />
-    <div class="section-body">
-      <ul class="plain">
-        {
-          posts.map((post) => (
-            <li>
-              <PostRow post={post} />
-            </li>
-          ))
-        }
-      </ul>
-      <a class="more" href="/blog/">すべての記事 <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <section class="section" data-reveal>
-    <SectionTitle num="05" title="Contact" />
-    <div class="section-body">
-      <ul class="contacts">
-        {
-          contacts.map((contact) => (
-            <li>
-              <a class="pill" href={contact.url}>{contact.label}</a>
-            </li>
-          ))
-        }
-      </ul>
+    <div class="tiles">
+      <a class="tile works inverse" href="/works/">
+        <div class="tile-meta">
+          <span>01 / CREATIONS</span>
+          <span>↗</span>
+        </div>
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 160 80">
+            <rect x="14" y="8" width="132" height="64" />
+            <path d="M14 20H146M80 20V72M22 29H65M22 39H58M31 49H69M31 59H51" />
+            <rect x="91" y="30" width="44" height="31" />
+            <path d="M109 43l6 5-6 5" />
+          </svg>
+        </div>
+        <strong>WORKS.</strong>
+        <small>制作物・活動</small>
+      </a>
+      <a class="tile lab" href="/lab/">
+        <div class="tile-meta">
+          <span>02 / EXPERIMENTS</span>
+          <span>↗</span>
+        </div>
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 110 62">
+            <path d="M3 9h39m7 0h24m5 0h26M3 19h14m8 0h47M3 29h28m8 0h57M14 39h63M3 49h33m10 0h58" />
+            <path d="M3 58h104" stroke-dasharray="2 4" />
+          </svg>
+        </div>
+        <strong>LAB.</strong>
+        <small>実験と遊び</small>
+      </a>
+      <a class="tile about" href="/about/">
+        <div class="tile-meta">
+          <span>03 / HUMAN</span>
+          <span>↗</span>
+        </div>
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 80 80">
+            <circle cx="40" cy="27" r="17" />
+            <path
+              d="M12 72Q12 46 40 46T68 72ZM0 27H80M40 0V80"
+              stroke-dasharray="3 3"
+            />
+          </svg>
+        </div>
+        <strong>ABOUT.</strong>
+        <small>自分について</small>
+      </a>
+      <a class="tile notes" href="/notes/">
+        <div class="tile-meta">
+          <span>04 / NOTES</span>
+          <span>↗</span>
+        </div>
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 100 60">
+            <path d="M0 30H23L35 10 54 49 68 30H100" />
+            <circle cx="35" cy="10" r="3" />
+            <circle cx="54" cy="49" r="3" />
+          </svg>
+        </div>
+        <strong>NOTES.</strong>
+        <small>日々の記録</small>
+      </a>
+      <a class="tile words inverse" href="/words/">
+        <div class="tile-meta">
+          <span>05 / COLLECTION</span>
+          <span>↗</span>
+        </div>
+        <div class="art" aria-hidden="true">
+          <span class="quote" aria-hidden="true">
+            “
+          </span>
+        </div>
+        <strong>WORDS.</strong>
+        <small>好きな言葉</small>
+      </a>
+      <a class="tile archive" href="/archive/">
+        <div class="tile-meta">
+          <span>06 / RECORDS</span>
+          <span>↗</span>
+        </div>
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 100 65">
+            <path d="M10 5H67V42H10ZM21 15H78V52H21ZM32 25H89V62H32Z" />
+          </svg>
+        </div>
+        <strong>ARCHIVE.</strong>
+        <small>興味・感性の記録</small>
+      </a>
+      <a class="tile now" href="/now/">
+        <div class="tile-meta">
+          <span>07 / CURRENT STATUS</span>
+          <span>↗</span>
+        </div>
+        <div class="art" aria-hidden="true">
+          <span class="status-dot" aria-hidden="true"></span>
+        </div>
+        <strong>NOW.</strong>
+        <small>今、取り組んでいること</small>
+      </a>
     </div>
   </section>
 </BaseLayout>
-
-<style>
-  /* ---------- ヒーロー ---------- */
-  .hero {
-    padding-block: 64px 120px;
-  }
-  .hero h1 {
-    margin: 16px 0 0;
-    font-size: clamp(3.25rem, 13vw, 7rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
-  }
-  .handle {
-    display: block;
-    color: var(--color-muted);
-    font-weight: 500;
-  }
-  .role {
-    margin: 0;
-    color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    letter-spacing: 0.04em;
-  }
-  .tagline {
-    margin: 40px 0 0;
-    font-family: var(--font-heading);
-    font-size: clamp(1.25rem, 4vw, 1.75rem);
-    font-weight: 500;
-    line-height: 1.6;
-  }
-  .now {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin: 32px 0 0;
-    padding: 6px 14px;
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
-    color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-  }
-  .prompt {
-    color: var(--color-accent-text);
-  }
-  .cursor {
-    width: 0.55em;
-    height: 1.1em;
-    background: var(--color-accent);
-    animation: blink 1.1s steps(1) infinite;
-  }
-  @keyframes blink {
-    50% {
-      opacity: 0;
-    }
-  }
-
-  /* 開いたときに、上から順に下からふわっと出る（--delay で順番をずらす） */
-  .fade-up {
-    animation: fade-up 0.9s var(--ease-out) both;
-    animation-delay: var(--delay, 0ms);
-  }
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-  }
-
-  /* ---------- セクション：PC では見出しを左、中身を右に ---------- */
-  .section {
-    padding-block: 64px;
-    border-top: 1px solid var(--color-border);
-  }
-  @media (min-width: 900px) {
-    .section {
-      display: grid;
-      grid-template-columns: 240px minmax(0, 1fr);
-      gap: 48px;
-      padding-block: 80px;
-    }
-  }
-  .section-body {
-    max-width: var(--max-width);
-  }
-  .section-body > p:first-child {
-    margin-top: 0;
-  }
-
-  .plain {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    border-top: 1px solid var(--color-border);
-  }
-  .more {
-    display: inline-flex;
-    gap: 6px;
-    margin-top: 20px;
-    color: var(--color-text);
-    font-size: 0.875rem;
-    text-decoration: none;
-  }
-  .more span {
-    transition: transform 0.2s var(--ease-out);
-  }
-  .more:hover span {
-    transform: translateX(4px);
-  }
-
-  .skills {
-    margin: 0;
-  }
-  .skill-row {
-    display: grid;
-    grid-template-columns: 9em 1fr;
-    gap: 16px;
-    padding-block: 12px;
-    border-bottom: 1px solid var(--color-border);
-  }
-  .skill-row:first-child {
-    border-top: 1px solid var(--color-border);
-  }
-  .skills dt {
-    color: var(--color-muted);
-    font-size: 0.875rem;
-  }
-  .skills dd {
-    margin: 0;
-  }
-
-
-  /* ---------- Contact：角丸のボタン。ホバーで塗りつぶす ---------- */
-  .contacts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .pill {
-    display: inline-block;
-    padding: 8px 18px;
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
-    color: var(--color-text);
-    font-size: 0.9375rem;
-    text-decoration: none;
-    transition: background 0.2s, color 0.2s, border-color 0.2s;
-  }
-  .pill:hover {
-    background: var(--color-text);
-    border-color: var(--color-text);
-    color: var(--color-bg);
-  }
-
-  @media (max-width: 480px) {
-    .skill-row {
-      grid-template-columns: 1fr;
-      gap: 0;
-    }
-  }
-</style>

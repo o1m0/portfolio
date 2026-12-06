@@ -1,11 +1,11 @@
 ---
-import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHeader from '../../components/PageHeader.astro';
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
 
 // SSG なので、ビルド時に「どの URL のページを作るか」を全部列挙する
 export async function getStaticPaths() {
-  const works = await getCollection('works');
+  const works = await getCollection("works");
   return works.map((work) => ({
     params: { id: work.id },
     props: { work },
@@ -14,12 +14,26 @@ export async function getStaticPaths() {
 
 const { work } = Astro.props;
 const { Content } = await render(work);
-const { title, summary, problem, status, startedAt, stack, githubUrl, demoUrl } = work.data;
+const {
+  title,
+  summary,
+  problem,
+  status,
+  startedAt,
+  stack,
+  githubUrl,
+  demoUrl,
+} = work.data;
 ---
 
 <BaseLayout title={`${title} | Works | Haru Oba (o1m0)`} description={summary}>
-  <article>
-    <PageHeader eyebrow={`Work ・ ${status}`} title={title} lead={summary} back={{ href: '/works/', label: 'Works' }} />
+  <article class="legacy-content">
+    <PageHeader
+      eyebrow={`Work ・ ${status}`}
+      title={title}
+      lead={summary}
+      back={{ href: "/works/", label: "Works" }}
+    />
 
     <dl class="facts">
       <div class="fact fact-wide">
@@ -28,28 +42,36 @@ const { title, summary, problem, status, startedAt, stack, githubUrl, demoUrl } 
       </div>
       <div class="fact">
         <dt>開始日</dt>
-        <dd><time datetime={startedAt.toISOString()}>{startedAt.toLocaleDateString('ja-JP')}</time></dd>
+        <dd>
+          <time datetime={startedAt.toISOString()}>
+            {startedAt.toLocaleDateString("ja-JP")}
+          </time>
+        </dd>
       </div>
       <div class="fact">
         <dt>技術</dt>
-        <dd class="stack">{stack.map((s) => <span>{s}</span>)}</dd>
+        <dd class="stack">
+          {stack.map((s) => (
+            <span>{s}</span>
+          ))}
+        </dd>
       </div>
-      {
-        githubUrl && (
-          <div class="fact">
-            <dt>GitHub</dt>
-            <dd><a href={githubUrl}>リポジトリ ↗</a></dd>
-          </div>
-        )
-      }
-      {
-        demoUrl && (
-          <div class="fact">
-            <dt>デモ</dt>
-            <dd><a href={demoUrl}>動いているもの ↗</a></dd>
-          </div>
-        )
-      }
+      {githubUrl && (
+        <div class="fact">
+          <dt>GitHub</dt>
+          <dd>
+            <a href={githubUrl}>リポジトリ ↗</a>
+          </dd>
+        </div>
+      )}
+      {demoUrl && (
+        <div class="fact">
+          <dt>デモ</dt>
+          <dd>
+            <a href={demoUrl}>動いているもの ↗</a>
+          </dd>
+        </div>
+      )}
     </dl>
 
     <div class="prose">

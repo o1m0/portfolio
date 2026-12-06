@@ -1,8 +1,8 @@
 ---
-import { getEntry, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHeader from '../../components/PageHeader.astro';
-import { getPosts } from '../../lib/content';
+import { getEntry, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { getPosts } from "../../lib/content";
 
 // 一覧と同じ条件で、本番では下書きのページを作らない
 export async function getStaticPaths() {
@@ -15,18 +15,36 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const { title, description, publishedAt, updatedAt, tags, relatedWork } = post.data;
+const { title, description, publishedAt, updatedAt, tags, relatedWork } =
+  post.data;
 // relatedWork は作品の id だけを持っているので、作品のデータを取り出す
 const work = relatedWork ? await getEntry(relatedWork) : undefined;
-const formatDate = (date: Date) => date.toLocaleDateString('ja-JP');
+const formatDate = (date: Date) => date.toLocaleDateString("ja-JP");
 ---
 
-<BaseLayout title={`${title} | Blog | Haru Oba (o1m0)`} description={description}>
-  <article>
-    <PageHeader eyebrow={formatDate(publishedAt)} title={title} lead={description} back={{ href: '/blog/', label: 'Blog' }}>
+<BaseLayout
+  title={`${title} | Blog | Haru Oba (o1m0)`}
+  description={description}
+>
+  <article class="legacy-content">
+    <PageHeader
+      eyebrow={formatDate(publishedAt)}
+      title={title}
+      lead={description}
+      back={{ href: "/blog/", label: "Blog" }}
+    >
       <ul class="meta">
-        {tags.map((tag) => <li class="tag">#{tag}</li>)}
-        {updatedAt && <li>更新：<time datetime={updatedAt.toISOString()}>{formatDate(updatedAt)}</time></li>}
+        {tags.map((tag) => (
+          <li class="tag">#{tag}</li>
+        ))}
+        {updatedAt && (
+          <li>
+            更新：
+            <time datetime={updatedAt.toISOString()}>
+              {formatDate(updatedAt)}
+            </time>
+          </li>
+        )}
       </ul>
     </PageHeader>
 
@@ -34,15 +52,13 @@ const formatDate = (date: Date) => date.toLocaleDateString('ja-JP');
       <Content />
     </div>
 
-    {
-      work && (
-        <a class="related" href={`/works/${work.id}/`}>
-          <span class="related-label">関係する作品</span>
-          <span class="related-title">{work.data.title}</span>
-          <span class="related-summary">{work.data.summary}</span>
-        </a>
-      )
-    }
+    {work && (
+      <a class="related" href={`/works/${work.id}/`}>
+        <span class="related-label">関係する作品</span>
+        <span class="related-title">{work.data.title}</span>
+        <span class="related-summary">{work.data.summary}</span>
+      </a>
+    )}
   </article>
 </BaseLayout>
 

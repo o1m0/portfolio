@@ -1,30 +1,58 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHeader from '../../components/PageHeader.astro';
-import WorkCard from '../../components/WorkCard.astro';
-import { getWorks } from '../../lib/content';
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getWorks } from "../../lib/content";
 
 const works = await getWorks();
 ---
 
-<BaseLayout title="Works | Haru Oba (o1m0)" description="Haru Oba が作ったもの、作っているものの一覧です。">
-  <PageHeader eyebrow="Works" title="作ったもの・作っているもの" lead="自分の困りごとや興味から始めたプロダクトです。" />
-  <ul class="works">
-    {
-      works.map((work) => (
-        <li>
-          <WorkCard work={work} />
-        </li>
-      ))
-    }
-  </ul>
+<BaseLayout
+  title="WORKS. | HARU."
+  description="大庭羽流の制作物と活動。つくみや、コードエディタ、個人サイトの記録。"
+>
+  <section class="detail detail-works">
+    <a class="back mono" href="/">
+      ← INDEX
+    </a>
+    <h1>WORKS.</h1>
+    <p class="lead">制作物・活動の記録。</p>
+    <div class="entries">
+      <article class="entry">
+        <div class="meta">01 / 活動中</div>
+        <h2>TSUKUMIYA.</h2>
+        <p>
+          小中学生にプログラミング体験を届ける学生団体。代表として、仲間と活動を企画・運営しています。
+        </p>
+        <a
+          class="external"
+          href="https://tsukumiya.jp"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          公式サイト ↗
+        </a>
+      </article>
+      <article class="entry">
+        <div class="meta">02 / 開発中</div>
+        <h2>CODE EDITOR.</h2>
+        <p>
+          ブラウザでHTML・CSS・JavaScriptを試せる、小中学生向けのプログラミング学習環境。つくみやの活動に向けて開発中です。
+        </p>
+      </article>
+      <article class="entry">
+        <div class="meta">03 / 制作中</div>
+        <h2>0BA.DEV</h2>
+        <p>
+          作品や興味、日々考えたことを集める個人サイト。スマホを中心に、黒と白でデザインしています。
+        </p>
+      </article>
+      {works.map(({ id, data }) => (
+        <article class="entry">
+          <h2>
+            <a href={`/works/${id}/`}>{data.title} ↗</a>
+          </h2>
+          <p>{data.summary}</p>
+        </article>
+      ))}
+    </div>
+  </section>
 </BaseLayout>
-
-<style>
-  .works {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    border-top: 1px solid var(--color-border);
-  }
-</style>
