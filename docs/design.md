@@ -22,7 +22,7 @@
 
 v0.5の目次は、横長のWORKSや縦に並ぶ小区画が視線を誘導していた。v0.6では見出しを細いセリフ体に替え、PCの写真を右側に収めた。v0.7では全面写真の空に見出しを置き、人物と目次への案内を中央の軸に揃える。写真の次は明るい紙面に切り替え、自己紹介から余白を挟んで非対称の目次へつなぐ。
 
-WORKSは大きな作品名と説明、LABは実験の分類と公開状況、ABOUTは写真とプロフィール、NOTESは読書幅の紙面、WORDSは大胆な文字組みで見せる。ARCHIVEは音楽とデザインを2列に分け、各項目に作品やアーティストを連想するオリジナルのモノクロ画像を添える。NOWとCHANGELOGは時系列で読む。ARCHIVEの音楽はSpotifyの検索へ、デザインは各公式サイトへリンクする。
+WORKSは大きな作品名と説明、LABは実験の分類と公開状況、ABOUTは写真とプロフィール、NOTESは読書幅の紙面、WORDSは大胆な文字組みで見せる。ARCHIVEは音楽とデザインを2列に分け、各項目に公式サイトやレーベルのアーティスト写真、ジャケット、デザイン画像を添える。NOWとCHANGELOGは時系列で読む。ARCHIVEの音楽はSpotifyの検索へ、デザインは各公式サイトへリンクする。
 
 MENUは右端から開く。Escapeキーで閉じ、MENUにフォーカスを戻す。ヘッダーの `>_` は TERMINAL を開く。ページ名、`help`、`whoami`、`history`、`clear`、`exit` を入力できる。候補ボタンと上下キーにも対応する。履歴は開いているページのメモリに保持する。
 
@@ -34,8 +34,16 @@ MENUは右端から開く。Escapeキーで閉じ、MENUにフォーカスを戻
 | --- | --- |
 | [NOT A HOTEL](https://notahotel.com/) | PCではヒーローの写真がまだ画面上部に残る段階で、明るい面、ラインナップの見出し、作品写真が順に見える。スマートフォンでも写真が抜け切る前に次のセクションが入る。HARU.では本人写真が残っている間に次の白い面と文章を入れ、姿勢を保ったまま目次へつなぐ。 |
 | [NOTA](https://nota.com/) | HOUSEなどのタブで写真と記号がまとまって切り替わる。HARU.では目次の各区画とARCHIVEの写真で、線と形の役割を変える。 |
-| [Nothing](https://nothing.tech/) | ドット調のロゴ、製品写真、押せるコントロールが情報の階層を作る。HARU.では等幅文字、ドット、短い反応をLABとTERMINALに集める。 |
+| [Nothing](https://nothing.tech/) | ドット調のロゴ、製品写真、押せるコントロールが情報の階層を作る。HARU.では等幅文字、ドット、短い反応をLABに集める。 |
 | [nendo](https://www.nendo.jp/) | 大きい作品写真と控えめな切り替え操作で作品に視線が集まる。HARU.では画面が落ち着いた後、メニューや黒白のホバーで反応する。 |
+
+## ARCHIVE の画像出典
+
+画像は公式サイトやレーベルが公開している配信元を参照し、通常はモノクロで表示する。マウスを重ねるか、キーボードで項目にフォーカスすると元の色が戻る。楽曲ジャケットは全体を掲載する。
+
+- アーティスト写真は [＝LOVE](https://equal-love.jp/)、[CANDY TUNE](https://asobisystem.com/talent/CANDYTUNE/)、[FRUITS ZIPPER](https://asobisystem.com/talent/fruitszipper/)、[iLiFE!](https://ilife-heroines.com/profile/) の公式サイト・所属事務所。
+- ジャケットは [BUMP OF CHICKEN公式の「アカシア / Gravity」](https://www.bumpofchicken.com/discographies/87) と [Sony Musicの「光るなら」](https://www.sonymusic.co.jp/artist/goosehouse/discography/SRCL-8640)。
+- デザインの画像は [NOTA](https://nota.com/)、[NOT A HOTEL](https://notahotel.com/)、[Nothing](https://nothing.tech/)、[nendo](https://www.nendo.jp/) の各公式サイト。
 
 ## SEO と公開
 

@@ -1,6 +1,4 @@
 ---
-import music from "../../assets/archive/music.webp";
-import design from "../../assets/archive/design.webp";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const musicSearch = (query: string) =>
@@ -10,43 +8,59 @@ type ArchiveItem = {
   title: string;
   subtitle?: string;
   href: string;
-  cell: number;
+  image: string;
+  position?: string;
 };
 
 const collections: {
   title: string;
-  art: typeof music;
-  columns: number;
-  groups: { title: string; items: ArchiveItem[] }[];
+  groups: { title: string; format: string; items: ArchiveItem[] }[];
 }[] = [
   {
     title: "MUSIC.",
-    art: music,
-    columns: 3,
     groups: [
       {
         title: "ARTISTS",
+        format: "portrait",
         items: [
-          { title: "＝LOVE", href: musicSearch("＝LOVE"), cell: 0 },
-          { title: "CANDY TUNE", href: musicSearch("CANDY TUNE"), cell: 1 },
-          { title: "FRUITS ZIPPER", href: musicSearch("FRUITS ZIPPER"), cell: 2 },
-          { title: "iLiFE!", href: musicSearch("iLiFE!"), cell: 3 },
+          {
+            title: "＝LOVE",
+            href: musicSearch("＝LOVE"),
+            image: "https://equal-love.jp/static/equallove/official/artistph/ph_main202608_pc_fkeicvey.jpg",
+            position: "center bottom",
+          },
+          {
+            title: "CANDY TUNE",
+            href: musicSearch("CANDY TUNE"),
+            image: "https://asobisystem.com/wp-content/uploads/2023/03/261021_CANDYTUNE_main-1024x683.jpg",
+          },
+          {
+            title: "FRUITS ZIPPER",
+            href: musicSearch("FRUITS ZIPPER"),
+            image: "https://asobisystem.com/wp-content/uploads/2023/03/fruits-zipper_artistphoto2026_topthum-1024x683.jpg",
+          },
+          {
+            title: "iLiFE!",
+            href: "https://open.spotify.com/search/iLiFE%21",
+            image: "https://ilife-heroines.com/files/profile/profile_20260710142402_fd7c0b1d5e15c6c9e45a8973db712fcd6a5081f2cc3a2.jpg",
+          },
         ],
       },
       {
         title: "SONGS",
+        format: "jacket",
         items: [
           {
             title: "アカシア",
             subtitle: "BUMP OF CHICKEN",
             href: musicSearch("アカシア BUMP OF CHICKEN"),
-            cell: 4,
+            image: "https://prod-bump.imagewave.pictures/mkSndbB59ZoHGTiU8qFJ6k/w=640",
           },
           {
             title: "光るなら",
             subtitle: "Goose house",
             href: musicSearch("光るなら Goose house"),
-            cell: 5,
+            image: "https://www.sonymusic.co.jp/adm_image/common/artist_image/70007000/70007298/jacket_image/144472.jpg",
           },
         ],
       },
@@ -54,30 +68,34 @@ const collections: {
   },
   {
     title: "DESIGN.",
-    art: design,
-    columns: 2,
     groups: [
       {
         title: "WEBSITES / BRANDS",
+        format: "design",
         items: [
-          { title: "NOTA", subtitle: "nota.com", href: "https://nota.com/", cell: 0 },
+          {
+            title: "NOTA",
+            subtitle: "nota.com",
+            href: "https://nota.com/",
+            image: "https://nota.com/assets/images/ogp/default.png",
+          },
           {
             title: "NOT A HOTEL",
             subtitle: "notahotel.com",
             href: "https://notahotel.com/",
-            cell: 1,
+            image: "https://imagedelivery.net/jZ4zarr81i7OIuT1JQY5_A/lp/index/movie-gallery-thumbnail-earth.jpg/public",
           },
           {
             title: "Nothing",
             subtitle: "nothing.tech",
             href: "https://nothing.tech/",
-            cell: 2,
+            image: "https://cdn.sanity.io/images/gtd4w1cq/production/5d9c0c7b4fb57a0b36ea19fea809acdc7d4e7c0b-1000x1000.webp?auto=format&fit=min&w=640&h=640",
           },
           {
             title: "nendo",
             subtitle: "www.nendo.jp",
             href: "https://www.nendo.jp/",
-            cell: 3,
+            image: "https://www.nendo.jp/wp/wp-content/uploads/2025/04/AURA_Water_Server_thumbnail_masahiro_ohgami.jpg",
           },
         ],
       },
@@ -97,14 +115,14 @@ const collections: {
     <h1>ARCHIVE.</h1>
     <p class="lead">好きなもの。</p>
     <div class="collections">
-      {collections.map(({ title, art, columns, groups }) => (
+      {collections.map(({ title, groups }) => (
         <section class="collection">
           <h2>{title}</h2>
-          {groups.map((group) => (
-            <div class="collection-group">
-              <h3 class="mono">{group.title}</h3>
+          {groups.map(({ title, format, items }) => (
+            <div class="collection-group" data-format={format}>
+              <h3 class="mono">{title}</h3>
               <div class="collection-items">
-                {group.items.map(({ title, subtitle, href, cell }) => (
+                {items.map(({ title, subtitle, href, image, position }) => (
                   <a
                     class="collection-item"
                     href={href}
@@ -113,17 +131,12 @@ const collections: {
                   >
                     <span class="collection-art">
                       <img
-                        src={art.src}
-                        width={art.width}
-                        height={art.height}
+                        src={image}
                         alt=""
+                        style={position && { "--art-position": position }}
                         loading="lazy"
                         decoding="async"
-                        style={{
-                          width: `${columns * 100}%`,
-                          left: `${-(cell % columns) * 100}%`,
-                          top: `${-Math.floor(cell / columns) * 100}%`,
-                        }}
+                        referrerpolicy="no-referrer"
                       />
                     </span>
                     <span>
@@ -139,7 +152,7 @@ const collections: {
         </section>
       ))}
       <p class="collection-note">
-        サムネイルは各項目をイメージしたオリジナル画像です。音楽のリンクはSpotifyの検索ページを開きます。
+        サムネイルは各公式サイト・レーベルの掲載画像。音楽のリンクはSpotifyの検索ページを開きます。
       </p>
     </div>
   </section>

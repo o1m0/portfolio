@@ -5,7 +5,6 @@ const wipeEase = "cubic-bezier(.76,0,.24,1)";
 const transitionKey = "haru-transition";
 
 const menu = document.querySelector(".menu-panel");
-const terminal = document.getElementById("terminal");
 const menuToggle = menu.querySelector("summary");
 const menuNav = menu.querySelector("nav");
 let menuExit;
@@ -64,7 +63,7 @@ menuNav.addEventListener("click", (event) => {
     finishMenuClose();
 });
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && menu.open && !terminal.open) {
+  if (event.key === "Escape" && menu.open) {
     menuToggle.focus();
     closeMenu();
   }
@@ -98,107 +97,6 @@ reducedMotion.addEventListener("change", () => {
   updateAges();
   window.addEventListener("focus", updateAges);
 })();
-
-function setupTerminal(navigate) {
-  const dialog = document.getElementById("terminal");
-  if (!dialog) return;
-  const open = document.querySelector(".terminal-toggle"),
-    close = dialog.querySelector(".terminal-close"),
-    form = dialog.querySelector("form"),
-    input = dialog.querySelector("input"),
-    output = dialog.querySelector(".terminal-output");
-  const routes = new Map(
-    [...dialog.querySelectorAll("[data-route]")].map((a) => [
-      a.dataset.route,
-      a,
-    ]),
-  );
-  const history = [];
-  let pos = 0;
-  function log(command, result) {
-    const row = document.createElement("div");
-    const prompt = document.createElement("div");
-    prompt.className = "terminal-line";
-    prompt.textContent = "visitor@0ba.dev:~$ " + command;
-    const response = document.createElement("div");
-    response.className = "terminal-response";
-    response.textContent = result;
-    row.append(prompt, response);
-    output.append(row);
-    output.scrollTop = output.scrollHeight;
-  }
-  function run(raw) {
-    const c = raw.trim().toLowerCase();
-    if (!c) return;
-    history.push(raw);
-    pos = history.length;
-    input.value = "";
-    if (c === "clear") {
-      output.replaceChildren();
-      return;
-    }
-    if (c === "help") {
-      log(
-        c,
-        [...routes.keys(), "help", "history", "whoami", "clear", "exit"].join(
-          " / ",
-        ),
-      );
-      return;
-    }
-    if (c === "whoami") {
-      log(c, "HARU. / Developer");
-      return;
-    }
-    if (c === "history") {
-      log(c, history.join("\n"));
-      return;
-    }
-    if (c === "exit") {
-      dialog.close();
-      return;
-    }
-    const target = c === "index" ? "home" : c === "thoughts" ? "notes" : c;
-    if (routes.has(target)) {
-      dialog.close();
-      const link = routes.get(target);
-      if (new URL(link.href).pathname === location.pathname) {
-        window.scrollTo(0, 0);
-        return;
-      }
-      navigate(link.href, link.dataset.destination);
-      return;
-    }
-    log(raw, "Command not found. Try help.");
-  }
-  open.hidden = false;
-  open.addEventListener("click", () => {
-    if (!dialog.open) dialog.showModal();
-    close.focus();
-    glitch(dialog.querySelector("h2"));
-  });
-  close.addEventListener("click", () => dialog.close());
-  dialog.addEventListener("close", () => open.focus());
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    run(input.value);
-  });
-  dialog.querySelector(".terminal-quick").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-command]");
-    if (b) run(b.dataset.command);
-  });
-  input.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowUp" || e.key === "ArrowDown") {
-      e.preventDefault();
-      pos = Math.max(
-        0,
-        Math.min(history.length, pos + (e.key === "ArrowUp" ? -1 : 1)),
-      );
-      input.value = history[pos] || "";
-    }
-  });
-  log("help", [...routes.keys(), "whoami", "history", "clear"].join(" / "));
-}
 
 function glitch(element) {
   if (reducedMotion.matches || typeof element?.animate !== "function") return;
@@ -284,7 +182,7 @@ function setupMotion() {
       lastDirection = direction;
       directionStart = lastY;
     }
-    if (y <= 36 || reducedMotion.matches || menu.open || terminal.open) {
+    if (y <= 36 || reducedMotion.matches || menu.open) {
       delete header.dataset.hidden;
     } else if (lastDirection > 0 && y - directionStart > 28 && y > 150) {
       header.dataset.hidden = "";
@@ -538,13 +436,8 @@ function setupTransitions(reveal) {
     if (reducedMotion.matches) reset();
   });
   enter();
-
-  return (url, label) => {
-    prepare(url, label);
-    location.assign(url);
-  };
 }
 
 const reveal = setupMotion();
-setupTerminal(setupTransitions(reveal));
+setupTransitions(reveal);
 setupCursor();
