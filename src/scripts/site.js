@@ -1,7 +1,7 @@
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const root = document.documentElement;
 const revealEase = "cubic-bezier(.22,1,.36,1)";
-const wipeEase = "cubic-bezier(.76,0,.24,1)";
+const transitionEase = "cubic-bezier(0.35, 0.1, 0.65, 0.9)";
 const transitionKey = "haru-transition";
 
 const menu = document.querySelector(".menu-panel");
@@ -424,7 +424,7 @@ function setupTransitions(reveal) {
     panel.dataset.active = "";
     animation = panel.animate(
       [{ transform: "translateX(-101%)" }, { transform: "translateX(0)" }],
-      { duration: 220, easing: wipeEase, fill: "forwards" },
+      { duration: 430, easing: transitionEase, fill: "forwards" },
     );
     animation.finished.then(() => location.assign(url.href), () => {});
   });
