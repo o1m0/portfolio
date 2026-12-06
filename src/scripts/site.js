@@ -137,7 +137,7 @@ function setupOpening(hero) {
     const incoming = (edge - introTop - 14) / travel;
     hero.style.setProperty(
       "--photo-shift",
-      `${(compact.matches ? 12 : 23) * easeProgress(y / heroHeight)}px`,
+      `${(compact.matches ? 8 : 14) * easeProgress(y / heroHeight)}px`,
     );
     hero.style.setProperty(
       "--copy-exit",
@@ -387,7 +387,7 @@ function setupTransitions(reveal) {
     delete root.dataset.arriving;
   }
 
-  function play(label, from, to, duration) {
+  function play(label, from, to, duration, delay = 0) {
     reset();
     title.textContent = label;
     panel.dataset.active = "";
@@ -396,7 +396,7 @@ function setupTransitions(reveal) {
         { transform: `translateX(${from})` },
         { transform: `translateX(${to})` },
       ],
-      { duration, easing: wipeEase, fill: "both" },
+      { duration, delay, easing: wipeEase, fill: "both" },
     );
     animation = motion;
     return motion;
@@ -461,7 +461,7 @@ function setupTransitions(reveal) {
       stored?.path === location.pathname &&
       Date.now() - stored.time < 5000
     ) {
-      const incoming = play(stored.label, "0", "101%", 315);
+      const incoming = play(stored.label, "0", "101%", 460, 650);
       incoming.finished
         .catch(() => {})
         .then(() => {

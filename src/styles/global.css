@@ -303,13 +303,12 @@ main:focus:not(:focus-visible) {
 }
 .hero-frame .portrait {
   width: 100%;
-  height: calc(100% + 4rem);
+  height: calc(100% + 2rem);
   max-width: none;
-  margin-block: -2rem;
+  margin-block: -1rem;
   object-fit: cover;
-  object-position: 50% 43%;
+  object-position: center;
   transform: translate3d(0, var(--photo-shift, 0px), 0);
-  filter: grayscale(1);
 }
 .hero-frame::after {
   position: absolute;
@@ -1305,7 +1304,7 @@ footer .meta {
     padding-top: max(5.6rem, 14svh);
   }
   .hero-frame .portrait {
-    object-position: 51% 49%;
+    object-position: center;
   }
   .hero-frame::after {
     background: linear-gradient(

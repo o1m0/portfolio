@@ -1,4 +1,5 @@
 ---
+import heroPhoto from "../assets/haru-landscape.webp";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
@@ -11,10 +12,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <div class="hero-frame" data-photo-mask>
         <img
           class="portrait"
-          src="/images/haru.webp"
+          src={heroPhoto.src}
           alt="広い空の下、岩場で両腕を広げるハル"
-          width="1080"
-          height="1440"
+          width={heroPhoto.width}
+          height={heroPhoto.height}
           decoding="async"
           fetchpriority="high"
         />
