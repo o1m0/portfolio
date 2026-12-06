@@ -29,7 +29,7 @@ function closeMenu() {
       { clipPath: clipPath === "none" ? "inset(0)" : clipPath, transform },
       { clipPath: "inset(0 0 0 100%)", transform: "translateX(1rem)" },
     ],
-    { duration: 190, easing: "cubic-bezier(.4,0,.85,.55)", fill: "forwards" },
+    { duration: 220, easing: "cubic-bezier(.4,0,.85,.55)", fill: "forwards" },
   );
   menuExit = exit;
   menuNav.inert = true;
@@ -425,7 +425,7 @@ function setupTransitions(reveal) {
     panel.dataset.active = "";
     animation = panel.animate(
       [{ transform: "translateX(-101%)" }, { transform: "translateX(0)" }],
-      { duration: 210, easing: wipeEase, fill: "forwards" },
+      { duration: 180, easing: wipeEase, fill: "forwards" },
     );
     animation.finished.then(() => location.assign(url.href), () => {});
   });

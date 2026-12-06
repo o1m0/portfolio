@@ -231,7 +231,7 @@ main:focus:not(:focus-visible) {
   background: var(--bg);
 }
 .menu-panel[open] #site-nav {
-  animation: menu-enter 0.32s var(--ease-out) both;
+  animation: menu-enter 0.38s var(--ease-out) both;
 }
 @keyframes menu-enter {
   from {
@@ -1031,7 +1031,7 @@ footer .meta {
 }
 @media (hover: hover) and (pointer: fine) {
   .collection-art img {
-    transition: filter 0.32s var(--ease-out);
+    transition: filter 0.38s var(--ease-out);
   }
   .collection-item:is(:hover, :focus-visible) .collection-art img {
     filter: grayscale(0);
@@ -1045,7 +1045,7 @@ footer .meta {
     top: 2rem;
   }
   .collection-art img {
-    transition: filter 0.32s var(--ease-out);
+    transition: filter 0.38s var(--ease-out);
   }
   .collection-art[data-centered] img {
     filter: grayscale(0);
@@ -1204,7 +1204,7 @@ footer .meta {
 [data-arriving] .page-transition:not([data-active]) {
   visibility: visible;
   transform: none;
-  animation: release-transition 0.46s 0.65s var(--ease-wipe) forwards;
+  animation: release-transition 0.32s 0.44s var(--ease-out) forwards;
 }
 @keyframes release-transition {
   to {
@@ -1247,16 +1247,27 @@ footer .meta {
 }
 
 .motion-hero .text-mask > * {
-  animation: text-rise 0.66s var(--ease-out) 0.14s both;
+  animation: text-rise 0.78s var(--ease-out) 0.22s both;
 }
 .motion-hero .text-mask + .text-mask > * {
-  animation-delay: 0.23s;
+  animation-delay: 0.34s;
 }
 .motion-hero .hero-sub {
-  animation: settle-copy 0.52s var(--ease-out) 0.34s both;
+  animation: settle-copy 0.63s var(--ease-out) 0.49s both;
 }
 .photo-reveal {
   animation: open-photo 0.76s var(--ease-wipe) both;
+}
+.hero .photo-reveal {
+  animation: open-hero-photo 1.12s cubic-bezier(0.33, 0.72, 0.24, 1) both;
+}
+@keyframes open-hero-photo {
+  from {
+    clip-path: inset(0 0 48% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
 }
 @keyframes text-rise {
   from {
