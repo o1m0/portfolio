@@ -10,6 +10,8 @@ type ArchiveItem = {
   href: string;
   image: string;
   position?: string;
+  mobileImage?: string;
+  sources?: string;
 };
 
 const collections: {
@@ -28,16 +30,19 @@ const collections: {
             href: musicSearch("＝LOVE"),
             image: "https://equal-love.jp/static/equallove/official/artistph/ph_main202608_pc_fkeicvey.jpg",
             position: "center bottom",
+            mobileImage: "https://equal-love.jp/static/equallove/official/artistph/ph_main202608_sp_fkeicvey.jpg",
           },
           {
             title: "CANDY TUNE",
             href: musicSearch("CANDY TUNE"),
-            image: "https://asobisystem.com/wp-content/uploads/2023/03/261021_CANDYTUNE_main-1024x683.jpg",
+            image: "https://asobisystem.com/wp-content/uploads/2023/03/261021_CANDYTUNE_main-768x512.jpg",
+            sources: "https://asobisystem.com/wp-content/uploads/2023/03/261021_CANDYTUNE_main-300x200.jpg 300w, https://asobisystem.com/wp-content/uploads/2023/03/261021_CANDYTUNE_main-768x512.jpg 768w",
           },
           {
             title: "FRUITS ZIPPER",
             href: musicSearch("FRUITS ZIPPER"),
-            image: "https://asobisystem.com/wp-content/uploads/2023/03/fruits-zipper_artistphoto2026_topthum-1024x683.jpg",
+            image: "https://asobisystem.com/wp-content/uploads/2023/03/fruits-zipper_artistphoto2026_topthum-768x512.jpg",
+            sources: "https://asobisystem.com/wp-content/uploads/2023/03/fruits-zipper_artistphoto2026_topthum-300x200.jpg 300w, https://asobisystem.com/wp-content/uploads/2023/03/fruits-zipper_artistphoto2026_topthum-768x512.jpg 768w",
           },
           {
             title: "iLiFE!",
@@ -122,7 +127,7 @@ const collections: {
             <div class="collection-group" data-format={format}>
               <h3 class="mono">{title}</h3>
               <div class="collection-items">
-                {items.map(({ title, subtitle, href, image, position }) => (
+                {items.map(({ title, subtitle, href, image, position, mobileImage, sources }, index) => (
                   <a
                     class="collection-item"
                     href={href}
@@ -130,14 +135,22 @@ const collections: {
                     rel="noopener noreferrer"
                   >
                     <span class="collection-art">
-                      <img
-                        src={image}
-                        alt=""
-                        style={position && { "--art-position": position }}
-                        loading="lazy"
-                        decoding="async"
-                        referrerpolicy="no-referrer"
-                      />
+                      <picture>
+                        {mobileImage && (
+                          <source media="(max-width: 46rem)" srcset={mobileImage} />
+                        )}
+                        <img
+                          src={image}
+                          srcset={sources}
+                          sizes={sources && "(max-width: 46rem) 45vw, 25vw"}
+                          alt=""
+                          style={position && { "--art-position": position }}
+                          loading={format === "portrait" && index < 2 ? "eager" : "lazy"}
+                          fetchpriority={format === "portrait" && index < 2 ? "high" : undefined}
+                          decoding="async"
+                          referrerpolicy="no-referrer"
+                        />
+                      </picture>
                     </span>
                     <span>
                       <strong>{title}</strong>

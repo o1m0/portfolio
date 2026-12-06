@@ -1020,10 +1020,13 @@ footer .meta {
   --thumbnail-ratio: 1;
   --thumbnail-fit: contain;
 }
+.collection-art picture,
 .collection-art img {
   display: block;
   width: 100%;
   height: 100%;
+}
+.collection-art img {
   object-fit: var(--thumbnail-fit, cover);
   filter: grayscale(1);
 }
