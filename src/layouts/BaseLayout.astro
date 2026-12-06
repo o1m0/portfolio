@@ -74,6 +74,9 @@ const image = new URL("/images/ogp.jpg", Astro.site);
           !matchMedia("(prefers-reduced-motion: reduce)").matches
         ) {
           document.documentElement.dataset.arriving = stored.label;
+          if (location.pathname === "/") {
+            document.documentElement.dataset.homeArrival = "";
+          }
         }
       } catch {}
     </script>

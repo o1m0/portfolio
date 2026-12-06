@@ -29,7 +29,7 @@ function closeMenu() {
       { clipPath: clipPath === "none" ? "inset(0)" : clipPath, transform },
       { clipPath: "inset(0 0 0 100%)", transform: "translateX(1rem)" },
     ],
-    { duration: 220, easing: "cubic-bezier(.4,0,.85,.55)", fill: "forwards" },
+    { duration: 260, easing: "cubic-bezier(.4,0,.85,.55)", fill: "forwards" },
   );
   menuExit = exit;
   menuNav.inert = true;
@@ -213,7 +213,6 @@ function setupMotion() {
 
   function reveal() {
     if (reducedMotion.matches) return;
-    hero?.classList.add("motion-hero");
     for (const element of document.querySelectorAll("[data-photo-mask]")) {
       element.classList.add("photo-reveal");
     }
@@ -425,7 +424,7 @@ function setupTransitions(reveal) {
     panel.dataset.active = "";
     animation = panel.animate(
       [{ transform: "translateX(-101%)" }, { transform: "translateX(0)" }],
-      { duration: 180, easing: wipeEase, fill: "forwards" },
+      { duration: 220, easing: wipeEase, fill: "forwards" },
     );
     animation.finished.then(() => location.assign(url.href), () => {});
   });
