@@ -1194,7 +1194,7 @@ footer .meta {
 }
 .transition-title {
   max-width: 100%;
-  font: 650 clamp(2.6rem, 8.5vw, 8rem)/0.92 var(--display);
+  font: 650 clamp(2.6rem, 8.5vw, 8rem)/0.92 var(--sans);
   letter-spacing: -0.03em;
   overflow-wrap: anywhere;
 }
@@ -1204,7 +1204,7 @@ footer .meta {
 [data-arriving] .page-transition:not([data-active]) {
   visibility: visible;
   transform: none;
-  animation: release-transition 0.32s 0.35s var(--ease-wipe) forwards;
+  animation: release-transition 0.46s 0.65s var(--ease-wipe) forwards;
 }
 @keyframes release-transition {
   to {

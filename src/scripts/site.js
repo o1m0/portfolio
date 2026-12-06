@@ -387,43 +387,6 @@ function setupTransitions(reveal) {
     delete root.dataset.arriving;
   }
 
-  function play(label, from, to, duration, delay = 0) {
-    reset();
-    title.textContent = label;
-    panel.dataset.active = "";
-    const motion = panel.animate(
-      [
-        { transform: `translateX(${from})` },
-        { transform: `translateX(${to})` },
-      ],
-      { duration, delay, easing: wipeEase, fill: "both" },
-    );
-    animation = motion;
-    return motion;
-  }
-
-  function prepare(url, label) {
-    if (!supportsMotion() || !label) return;
-    try {
-      sessionStorage.setItem(
-        transitionKey,
-        JSON.stringify({
-          path: new URL(url).pathname,
-          label,
-          time: Date.now(),
-        }),
-      );
-    } catch {}
-    const outgoing = play(label, "-101%", "0", 210);
-    // The browser starts loading immediately. If a navigation takes longer,
-    // clear the outgoing panel so it cannot cover an interactive page.
-    outgoing.finished
-      .catch(() => {})
-      .then(() => {
-        if (animation === outgoing) reset();
-      });
-  }
-
   document.addEventListener("click", (event) => {
     if (
       event.defaultPrevented ||
@@ -447,37 +410,39 @@ function setupTransitions(reveal) {
       .replace(/\s+/g, " ")
       .replace(/\s*↗$/, "")
       .trim();
-    prepare(url.href, label);
+    if (!label || !supportsMotion()) return;
+    try {
+      sessionStorage.setItem(
+        transitionKey,
+        JSON.stringify({ path: url.pathname, label, time: Date.now() }),
+      );
+    } catch {
+      return;
+    }
+    event.preventDefault();
+    reset();
+    title.textContent = label;
+    panel.dataset.active = "";
+    animation = panel.animate(
+      [{ transform: "translateX(-101%)" }, { transform: "translateX(0)" }],
+      { duration: 210, easing: wipeEase, fill: "forwards" },
+    );
+    animation.finished.then(() => location.assign(url.href), () => {});
   });
 
-  function enter() {
-    let stored;
-    try {
-      stored = JSON.parse(sessionStorage.getItem(transitionKey) || "null");
-      sessionStorage.removeItem(transitionKey);
-    } catch {}
-    if (
-      supportsMotion() &&
-      stored?.path === location.pathname &&
-      Date.now() - stored.time < 5000
-    ) {
-      const incoming = play(stored.label, "0", "101%", 460, 650);
-      incoming.finished
-        .catch(() => {})
-        .then(() => {
-          if (animation === incoming) reset();
-        });
-    } else reset();
-    reveal();
-  }
-
+  panel.addEventListener("animationend", (event) => {
+    if (event.animationName === "release-transition") delete root.dataset.arriving;
+  });
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) reset();
   });
   reducedMotion.addEventListener("change", () => {
-    if (reducedMotion.matches) reset();
+    if (reducedMotion.matches) {
+      animation?.finish();
+      delete root.dataset.arriving;
+    }
   });
-  enter();
+  reveal();
 }
 
 const reveal = setupMotion();

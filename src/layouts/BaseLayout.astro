@@ -67,17 +67,25 @@ const image = new URL("/images/ogp.jpg", Astro.site);
         const stored = JSON.parse(
           sessionStorage.getItem("haru-transition") || "null",
         );
+        sessionStorage.removeItem("haru-transition");
         if (
           stored?.path === location.pathname &&
-          Date.now() - stored.time < 5000 &&
+          Date.now() - stored.time < 60000 &&
           !matchMedia("(prefers-reduced-motion: reduce)").matches
         ) {
-          document.documentElement.dataset.arriving = "";
+          document.documentElement.dataset.arriving = stored.label;
         }
       } catch {}
     </script>
   </head>
   <body data-section={current.split("/").filter(Boolean)[0] ?? "home"}>
+    <div class="page-transition" aria-hidden="true">
+      <span class="transition-title"></span>
+      <script is:inline>
+        document.currentScript.previousElementSibling.textContent =
+          document.documentElement.dataset.arriving || "";
+      </script>
+    </div>
     <a class="skip" href="#main">
       本文へ移動
     </a>
@@ -119,9 +127,6 @@ const image = new URL("/images/ogp.jpg", Astro.site);
           <span>V.0.7</span>
         </div>
       </footer>
-    </div>
-    <div class="page-transition" aria-hidden="true">
-      <span class="transition-title"></span>
     </div>
     <div class="pointer-ring" aria-hidden="true"></div>
     <script src="../scripts/site.js"></script>
