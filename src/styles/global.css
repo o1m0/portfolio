@@ -46,6 +46,7 @@ body {
   --muted: #a6a6a6;
   --line: #454545;
   --surface: #222;
+  --footer-logo-invert: 1;
   color-scheme: dark;
   margin: 0;
   background: var(--bg);
@@ -63,6 +64,7 @@ body[data-section="changelog"] {
   --muted: #565656;
   --line: #b7b7b7;
   --surface: #dedede;
+  --footer-logo-invert: 0;
   color-scheme: light;
 }
 a {
@@ -175,11 +177,14 @@ main:focus:not(:focus-visible) {
 }
 .brand {
   justify-self: start;
-  font: 670 1.95rem/0.95 var(--display);
-  letter-spacing: -0.067em;
   min-height: 44px;
   display: inline-grid;
   align-items: center;
+}
+.brand img {
+  width: clamp(6.5rem, 10vw, 8rem);
+  height: auto;
+  display: block;
 }
 .menu-toggle {
   min-height: 44px;
@@ -681,10 +686,13 @@ footer > a:hover,
   text-decoration: underline;
   text-underline-offset: 0.35em;
 }
-.footer-copy {
+.footer-logo {
   grid-area: 1 / 1 / 2 / 2;
-  font: 550 clamp(2rem, 5.6vw, 5rem)/0.94 var(--display);
-  letter-spacing: -0.065em;
+  align-self: center;
+  width: clamp(9rem, 19vw, 15rem);
+  max-width: 100%;
+  height: auto;
+  filter: invert(var(--footer-logo-invert));
 }
 footer .meta {
   grid-column: 1 / -1;
@@ -1316,9 +1324,6 @@ footer .meta {
   }
   .header {
     grid-template-columns: 1fr auto;
-  }
-  .brand {
-    font-size: 1.85rem;
   }
   .hero {
     padding-top: max(5.6rem, 14svh);

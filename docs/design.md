@@ -47,6 +47,6 @@ MENUは右端から開く。Escapeキーで閉じ、MENUにフォーカスを戻
 
 ## SEO と公開
 
-各ページの title と description を共通レイアウトへ渡す。canonical とサイトマップは Astro の `site` に設定した `https://0ba.dev` を基準に生成する。Open Graph と Xカードには v0.5 原本の横長画像（1200×630）を使用する。SVG・ICOファビコンとホーム画面用PNGには白地に黒の「H.」を使用する。サイトマップには公開ページと記事を含め、robots.txt から参照する。
+各ページの title と description を共通レイアウトへ渡す。canonical とサイトマップは Astro の `site` に設定した `https://0ba.dev` を基準に生成する。Open Graph と Xカードには、黒地に白の0baロゴを配置した横長画像（1200×630）を使用する。ヘッダー、フッター、アイコンには本人提供の0baブランド素材を使用する。サイトマップには公開ページと記事を含め、robots.txt から参照する。
 
 Astro 7 の静的出力を Cloudflare Workers が配信する。Worker 名と配信ディレクトリは `wrangler.jsonc`、ハッシュ付きビルドアセットのキャッシュは `public/_headers` に記述する。通常の本番更新は GitHub と連携した Workers Builds を使う。
